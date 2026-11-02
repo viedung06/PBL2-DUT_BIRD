@@ -6,16 +6,13 @@
 #include <memory>
 #include "entities/Pipe.hpp"
 #include "core/GameConfig.hpp"
-#include "math_lib/MathLib.hpp"
-
+#include "datastructures/my_queue.hpp"
 namespace systems {
 
 /**
  * @brief Hệ thống quản lý vòng đời của các chướng ngại vật Pipe (SFML 3.x / 3.1).
  * 
- * - Tự động tạo cặp ống sau mỗi khoảng thời gian m_spawnInterval.
- * - Sinh tọa độ khe hở gapY ngẫu nhiên trong vùng an toàn bằng thuật toán math_lib::randomFloat.
- * - Quản lý danh sách ống bằng std::unique_ptr<entities::Pipe> và tự động hủy ống ra khỏi màn hình (zero memory leak).
+ * 
  * - Cung cấp giao diện kiểm tra va chạm tập trung và kiểm tra tính điểm khi chim vượt qua ống.
  */
 class PipeSpawnerSystem {
@@ -31,7 +28,7 @@ public:
     PipeSpawnerSystem& operator=(PipeSpawnerSystem&&) noexcept = default;
 
     // Cập nhật timer, sinh ống mới, di chuyển ống và xóa ống ra khỏi màn hình
-    void update(float dt);
+    void update(float dt,float speed = GameConfig::PIPE_SPEED);
 
     // Vẽ toàn bộ các cặp ống lên target
     void draw(sf::RenderTarget& target, sf::RenderStates states = sf::RenderStates::Default) const;
@@ -51,13 +48,14 @@ public:
     size_t getPipeCount() const;
 
     // Truy xuất danh sách ống phục vụ test hoặc render mở rộng
-    const std::vector<std::unique_ptr<entities::Pipe>>& getPipes() const;
+    const datastructures::my_queue<std::unique_ptr<entities::Pipe>>& getPipes() const;//đổi sang hàng đợi
+    datastructures::my_queue<std::unique_ptr<entities::Pipe>>& getPipes();
 
 private:
     void spawnPipe();
 
 private:
-    std::vector<std::unique_ptr<entities::Pipe>> m_pipes;
+    datastructures::my_queue<std::unique_ptr<entities::Pipe>> m_pipesQueue;
     float m_spawnInterval{GameConfig::PIPE_SPAWN_INTERVAL};
     float m_spawnTimer{0.0f};
     bool m_isPaused{false};

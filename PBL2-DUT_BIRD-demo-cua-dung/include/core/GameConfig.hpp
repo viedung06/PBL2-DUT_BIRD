@@ -43,7 +43,12 @@ namespace GameConfig {
     inline constexpr float HITBOX_GROUND_INSET_Y = 4.0f; // Co lùi mặt trên của cỏ
     inline constexpr bool DEBUG_HITBOXES_DEFAULT = false;
     // PowerUp
-    inline constexpr float Rate_spawn_giftbox = 0.05f; 
+    inline constexpr float Rate_spawn_giftbox = 0.1f; 
+    inline constexpr float SCALE_ENLARGE = 1.2f;
+    inline constexpr float SCALE_SPEED = 2.0f;
+    inline constexpr float RATE_SHIELD = 0.3f;
+    inline constexpr float RATE_ENLARGE = 0.5f;
+
 }
 
 #endif

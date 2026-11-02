@@ -4,6 +4,7 @@
 #include <SFML/Graphics.hpp>
 #include <optional>
 #include "core/GameConfig.hpp"
+#include<cmath>
 
 namespace entities {
 
@@ -26,7 +27,7 @@ public:
     void setTexture(const sf::Texture& topTexture, const sf::Texture& bottomTexture);
 
     // Cập nhật vị trí dịch chuyển sang trái
-    void update(float dt);
+    void update(float dt,float speed = GameConfig::PIPE_SPEED);
 
     // Kiểm tra ống đã trôi hoàn toàn khỏi màn hình bên trái chưa
     bool isOffScreen() const;
@@ -69,7 +70,6 @@ private:
     float m_gapY{0.0f};
     float m_gapSize{GameConfig::PIPE_GAP};
     float m_width{GameConfig::PIPE_WIDTH};
-    float m_speed{GameConfig::PIPE_SPEED};
     bool m_passed{false};
 
     // Đồ họa Texture (SFML 3: dùng std::optional<sf::Sprite>)

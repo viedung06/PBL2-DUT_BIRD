@@ -4,6 +4,7 @@
 #include <SFML/Graphics.hpp>
 #include <optional>
 #include "core/GameConfig.hpp"
+#include<cmath>
 
 namespace entities {
 
@@ -62,6 +63,24 @@ public:
     bool isInvulnerable() const;
     void triggerInvulnerability(float duration);
     bool takeHit();
+    void updateShield(float dt);
+    void setShieldTimer(float dt);
+    float getShieldTimer();
+    // Trạng thái phóng to
+    bool hasEnlarge() const;
+    void setHasEnlarge(bool Enlarge);
+    void updateEnlarge(float dt);
+    void setEnlargeTimer(float dt);
+    float getEnlargeTimer();
+    //Hiệu ứng tăng tốc
+    bool hasSpeedBoost()const;
+    void setHasSpeedBoost(bool boost);
+    void updateSpeedBoost(float dt);
+    float getSpeedBoostTimer()const;
+    void setSpeedBoostTimer(float dt);
+    float getModifiedSpeed(float dt);
+
+
 
     // SFML Drawable interface
     void draw(sf::RenderTarget& target, sf::RenderStates states) const override;
@@ -70,7 +89,7 @@ private:
     void initFallbackShapes();
     void updatePhysics(float dt);
     void updateRotation(float dt);
-    void updateVisuals();
+    void updateVisuals(float scale);
 
 private:
     sf::Vector2f m_position{GameConfig::BIRD_START_X, GameConfig::BIRD_START_Y};
@@ -90,10 +109,18 @@ private:
 
     // Khiên và hiệu ứng bất tử
     bool m_hasShield{false};
+    float m_ShieldTimer{0.0f};
     float m_shieldAnimTimer{0.0f};
-    sf::CircleShape m_shieldBubble;
+    mutable sf::CircleShape m_shieldBubble;
     bool m_isInvulnerable{false};
     float m_invulnerableTimer{0.0f};
+    // trạng thái phóng to
+    bool m_hasEnlarge{false};
+    float m_EnlargeTimer{0.0f};
+    float m_ScaleEnlarge{1.0f};
+    //Hiệu ứng tăng tốc độ
+    bool m_hasSpeed{false};
+    float m_SpeedBoostTimer{0.0f};
 };
 
 } // namespace entities

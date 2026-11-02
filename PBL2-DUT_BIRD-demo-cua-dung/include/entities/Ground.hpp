@@ -4,6 +4,7 @@
 #include <SFML/Graphics.hpp>
 #include <optional>
 #include "core/GameConfig.hpp"
+#include<cmath>
 
 namespace entities {
 
@@ -22,7 +23,7 @@ public:
     void setTexture(const sf::Texture& texture);
 
     // Cập nhật độ dời cuộn theo delta time
-    void update(float dt);
+    void update(float dt,float speed = GameConfig::GROUND_SPEED);
 
     // Đặt lại trạng thái cuộn ban đầu
     void reset();
@@ -32,11 +33,6 @@ public:
 
     // Toàn bộ vùng bao phủ của mặt đất
     sf::FloatRect getBounds() const;
-
-    // Getters & Setters
-    float getSpeed() const;
-    void setSpeed(float speed);
-
     float getOffsetY() const;
 
     //hàm điều khiển tạm dừng
@@ -49,7 +45,6 @@ private:
     void initFallbackShapes();
 
 private:
-    float m_speed{GameConfig::GROUND_SPEED};
     float m_offsetX{0.0f};
     float m_width{static_cast<float>(GameConfig::WINDOW_WIDTH)};
     float m_height{GameConfig::GROUND_HEIGHT};

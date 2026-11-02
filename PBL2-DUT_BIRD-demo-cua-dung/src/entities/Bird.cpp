@@ -1,6 +1,4 @@
 #include "entities/Bird.hpp"
-#include "math_lib/MathLib.hpp"
-
 
 namespace entities {
 
@@ -63,7 +61,7 @@ void Bird::setTexture(const sf::Texture& texture) {
     m_sprite.emplace(texture);
     auto bounds = m_sprite->getLocalBounds();
     m_sprite->setOrigin({bounds.size.x / 2.0f, bounds.size.y / 2.0f});
-    updateVisuals();
+    updateVisuals(m_ScaleEnlarge);
 }
 
 void Bird::handleEvent(const sf::Event& event) {
@@ -107,6 +105,110 @@ void Bird::triggerInvulnerability(float duration) {
     m_isInvulnerable = true;
     m_invulnerableTimer = duration;
 }
+bool Bird::takeHit() {
+    // Nếu chim đã chết hoặc đang trong trạng thái bất tử thì bỏ qua va chạm
+    if (m_isDead || m_isInvulnerable) {
+        return false;
+    }
+
+    // Nếu đang có khiên bảo vệ: Phá vỡ khiên, kích hoạt bất tử tạm thời và SỐNG SÓT
+    if (m_hasShield) {
+        m_hasShield = false;
+        triggerInvulnerability(1.5f); // 1.5 giây bất tử sau khi vỡ khiên để tránh chạm liên tiếp
+        return false;
+    }
+
+    m_isDead = true;
+    return true;
+}
+void Bird:: updateShield(float dt){
+    if(m_ShieldTimer >= 0.0f){
+        m_ShieldTimer -= dt;
+        if(m_ShieldTimer<=0.0f){
+            m_ShieldTimer = 0.0f;
+            m_hasShield = false;
+        }
+    }
+}
+void Bird::setShieldTimer(float dt){
+    m_ShieldTimer = dt;
+}
+
+float Bird::getShieldTimer(){
+    return m_ShieldTimer;
+}
+bool Bird::hasEnlarge()const{
+    return m_hasEnlarge;
+}
+void Bird::setHasEnlarge(bool Enlarge){
+    m_hasEnlarge = Enlarge;
+}
+void Bird::updateEnlarge(float dt) {
+    if (m_EnlargeTimer > 0.0f) {
+        m_EnlargeTimer -= dt;
+        m_hasEnlarge = true;
+
+        // Mặc định scale ban đầu là kích thước to từ GameConfig
+        float baseScale = GameConfig::SCALE_ENLARGE;
+
+        // Nếu còn dưới 3 giây cuối: Tạo hiệu ứng nhấp nháy cảnh báo (co giãn nhẹ liên tục bằng sin)
+        if (m_EnlargeTimer <= 3.0f) {
+            // Dùng sin dựa trên thời gian để tạo dao động nhanh dần hoặc nhấp nháy
+            float pulse = std::sin(m_EnlargeTimer * 15.0f); // 15.0f là tốc độ dao động
+            // Biên độ nhấp nháy dao động quanh baseScale (ví dụ lệch qua lại 0.1f)
+            m_ScaleEnlarge = baseScale + pulse * 0.1f; 
+        } else {
+            m_ScaleEnlarge = baseScale;
+        }
+
+        if (m_EnlargeTimer <= 0.0f) {
+            m_EnlargeTimer = 0.0f;
+            m_hasEnlarge = false;
+            m_ScaleEnlarge = 1.0f; // Hết giờ trả về kích thước chuẩn
+        }
+    } else {
+        m_hasEnlarge = false;
+        m_ScaleEnlarge = 1.0f;
+    }
+}
+void Bird::setEnlargeTimer(float dt){
+    m_EnlargeTimer = dt;
+}
+float Bird::getEnlargeTimer(){
+    return m_EnlargeTimer;
+}
+bool Bird::hasSpeedBoost()const{
+    return m_hasSpeed;
+}
+void Bird::setHasSpeedBoost(bool boost){
+    m_hasSpeed = boost;
+}
+void Bird::updateSpeedBoost(float dt) {
+    if (m_SpeedBoostTimer > 0.0f) {
+        m_SpeedBoostTimer -= dt;
+    }
+
+    // Kiểm tra xem thời gian đã hết chưa để tắt cờ hiệu ứng
+    if (m_SpeedBoostTimer <= 0.0f) {
+        m_SpeedBoostTimer = 0.0f;
+        m_hasSpeed = false;
+    } else {
+        m_hasSpeed = true;
+    }
+}
+void Bird::setSpeedBoostTimer(float dt){
+    m_SpeedBoostTimer = dt;
+}
+float Bird::getSpeedBoostTimer()const{
+    return m_SpeedBoostTimer;
+}
+float Bird::getModifiedSpeed(float baseSpeed){
+    if(m_hasSpeed){
+        return baseSpeed*(GameConfig::SCALE_SPEED);
+    }
+    return baseSpeed;
+
+}
 void Bird::update(float dt) {
     // Cập nhật hiệu ứng bất tử chớp nháy
     if (m_isInvulnerable) {
@@ -115,18 +217,20 @@ void Bird::update(float dt) {
             m_isInvulnerable = false;
         }
     }
+    updateShield(dt);
+    updateEnlarge(dt);
+    updateSpeedBoost(dt);
 
     // Hiệu ứng nhịp thở của khiên
     if (m_hasShield) {
         m_shieldAnimTimer += dt * 4.0f;
-        float pulse = 24.0f + math_lib::sin(m_shieldAnimTimer) * 2.0f;
+        float pulse = 24.0f + std::sin(m_shieldAnimTimer) * 2.0f;
         m_shieldBubble.setRadius(pulse);
         m_shieldBubble.setOrigin({pulse, pulse});
     }
-
     updatePhysics(dt);
     updateRotation(dt);
-    updateVisuals();
+    updateVisuals(m_ScaleEnlarge);
 }
 
 void Bird::updatePhysics(float dt) {
@@ -160,41 +264,46 @@ void Bird::updateRotation(float dt) {
     m_rotation = sf::degrees(deg);
 }
 
-void Bird::updateVisuals() {
+void Bird::updateVisuals(float scale) {
     if (m_sprite.has_value()) {
         m_sprite->setPosition(m_position);
         m_sprite->setRotation(m_rotation);
+        m_sprite->setScale({scale,scale});
     } else {
         m_bodyShape.setPosition(m_position);
         m_bodyShape.setRotation(m_rotation);
-
+        m_bodyShape.setScale({scale,scale});
         const float rad = m_rotation.asRadians();
-        const float cosA = math_lib::cos(rad);
-        const float sinA = math_lib::sin(rad);
+        const float cosA = std::cos(rad);
+        const float sinA = std::sin(rad);
 
         // Vị trí cánh (hơi lùi về sau)
         sf::Vector2f wingOffset(-6.0f, 2.0f);
         m_wingShape.setPosition({m_position.x + wingOffset.x * cosA - wingOffset.y * sinA,
                                  m_position.y + wingOffset.x * sinA + wingOffset.y * cosA});
         m_wingShape.setRotation(m_rotation);
+        m_wingShape.setScale({scale,scale});
 
         // Vị trí mắt (phía trước trên)
         sf::Vector2f eyeOffset(6.0f, -5.0f);
         m_eyeShape.setPosition({m_position.x + eyeOffset.x * cosA - eyeOffset.y * sinA,
                                 m_position.y + eyeOffset.x * sinA + eyeOffset.y * cosA});
-
+        m_eyeShape.setScale({scale,scale});
         sf::Vector2f pupilOffset(8.0f, -5.0f);
         m_pupilShape.setPosition({m_position.x + pupilOffset.x * cosA - pupilOffset.y * sinA,
                                   m_position.y + pupilOffset.x * sinA + pupilOffset.y * cosA});
-
+        m_pupilShape.setScale({scale,scale});
         // Vị trí mỏ (nhô hẳn ra ngoài phía trước)
         sf::Vector2f beakOffset(10.0f, 2.0f);
         m_beakShape.setPosition({m_position.x + beakOffset.x * cosA - beakOffset.y * sinA,
                                  m_position.y + beakOffset.x * sinA + beakOffset.y * cosA});
         m_beakShape.setRotation(m_rotation);
+        m_beakShape.setScale({scale,scale});
+
     }
 
     m_shieldBubble.setPosition(m_position);
+    m_shieldBubble.setScale({scale,scale});
 }
 
 void Bird::reset(const sf::Vector2f& startPosition) {
@@ -206,8 +315,12 @@ void Bird::reset(const sf::Vector2f& startPosition) {
     m_isInvulnerable = false;
     m_invulnerableTimer = 0.0f;
     m_shieldAnimTimer = 0.0f;
+    m_EnlargeTimer = 0.0f;
+    m_hasEnlarge = false;
+    m_SpeedBoostTimer = 0.0f;
+    m_hasSpeed = false;
 
-    updateVisuals();
+    updateVisuals(m_ScaleEnlarge);
 }
 
 sf::Vector2f Bird::getPosition() const {
@@ -216,7 +329,7 @@ sf::Vector2f Bird::getPosition() const {
 
 void Bird::setPosition(const sf::Vector2f& pos) {
     m_position = pos;
-    updateVisuals();
+    updateVisuals(m_ScaleEnlarge);
 }
 
 float Bird::getVelocityY() const {
@@ -237,12 +350,12 @@ float Bird::getRotationDegrees() const {
 
 void Bird::setRotation(sf::Angle angle) {
     m_rotation = angle;
-    updateVisuals();
+    updateVisuals(m_ScaleEnlarge);
 }
 
 void Bird::setRotationDegrees(float degrees) {
     m_rotation = sf::degrees(degrees);
-    updateVisuals();
+    updateVisuals(m_ScaleEnlarge);
 }
 
 sf::FloatRect Bird::getGlobalBounds() const {
@@ -257,8 +370,8 @@ sf::FloatRect Bird::getHitbox() const {
     return sf::FloatRect(
         {bounds.position.x + GameConfig::HITBOX_BIRD_INSET_X,
          bounds.position.y + GameConfig::HITBOX_BIRD_INSET_Y},
-        {math_lib::max(0.0f, bounds.size.x - 2.0f * GameConfig::HITBOX_BIRD_INSET_X),
-         math_lib::max(0.0f, bounds.size.y - 2.0f * GameConfig::HITBOX_BIRD_INSET_Y)}
+        {std::max(0.0f, bounds.size.x - 2.0f * GameConfig::HITBOX_BIRD_INSET_X),
+         std::max(0.0f, bounds.size.y - 2.0f * GameConfig::HITBOX_BIRD_INSET_Y)}
     );
 }
 
@@ -269,24 +382,7 @@ bool Bird::isDead() const {
 void Bird::setDead(bool dead) {
     m_isDead = dead;
 }
-
-bool Bird::takeHit() {
-    // Nếu chim đã chết hoặc đang trong trạng thái bất tử thì bỏ qua va chạm
-    if (m_isDead || m_isInvulnerable) {
-        return false;
-    }
-
-    // Nếu đang có khiên bảo vệ: Phá vỡ khiên, kích hoạt bất tử tạm thời và SỐNG SÓT
-    if (m_hasShield) {
-        m_hasShield = false;
-        triggerInvulnerability(1.5f); // 1.5 giây bất tử sau khi vỡ khiên để tránh chạm liên tiếp
-        return false;
-    }
-
-    m_isDead = true;
-    return true;
-}
-void Bird::draw(sf::RenderTarget& target, sf::RenderStates states) const {
+void Bird::draw(sf::RenderTarget& target, sf::RenderStates states)const{
     // Hiệu ứng nhấp nháy khi bất tử
     if (m_isInvulnerable) {
         int blinkState = static_cast<int>(m_invulnerableTimer * 20.0f) % 2;
@@ -307,6 +403,16 @@ void Bird::draw(sf::RenderTarget& target, sf::RenderStates states) const {
 
     // Vẽ khiên chắn nếu đang kích hoạt
     if (m_hasShield) {
+        sf::Color Shieldcolor = m_shieldBubble.getFillColor();
+        if(m_ShieldTimer<= 3.0f){
+            float sinvalue = std::sin(m_ShieldTimer*15.0f);
+            int Alpha = static_cast<int>((sinvalue+1.0f)*50.0f);
+            Shieldcolor.a = static_cast<uint8_t>(Alpha);
+        }
+        else{
+            Shieldcolor.a = 100;
+        }
+        m_shieldBubble.setFillColor(Shieldcolor);
         target.draw(m_shieldBubble, states);
     }
 }

@@ -31,9 +31,33 @@
 },
 {
   "directory": "D:/download/PBL2-DUT_BIRD-demo-cua-dung/build",
-  "command": "c:\\msys64\\ucrt64\\bin\\g++.exe  @CMakeFiles\\DutBird.dir\\includes_CXX.rsp -g -std=gnu++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\DutBird.dir\\src\\math_lib\\MathLib.cpp.obj -c D:\\download\\PBL2-DUT_BIRD-demo-cua-dung\\PBL2-DUT_BIRD-demo-cua-dung\\src\\math_lib\\MathLib.cpp",
-  "file": "D:/download/PBL2-DUT_BIRD-demo-cua-dung/PBL2-DUT_BIRD-demo-cua-dung/src/math_lib/MathLib.cpp",
-  "output": "CMakeFiles/DutBird.dir/src/math_lib/MathLib.cpp.obj"
+  "command": "c:\\msys64\\ucrt64\\bin\\g++.exe  @CMakeFiles\\DutBird.dir\\includes_CXX.rsp -g -std=gnu++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\DutBird.dir\\src\\states\\GameOverState.cpp.obj -c D:\\download\\PBL2-DUT_BIRD-demo-cua-dung\\PBL2-DUT_BIRD-demo-cua-dung\\src\\states\\GameOverState.cpp",
+  "file": "D:/download/PBL2-DUT_BIRD-demo-cua-dung/PBL2-DUT_BIRD-demo-cua-dung/src/states/GameOverState.cpp",
+  "output": "CMakeFiles/DutBird.dir/src/states/GameOverState.cpp.obj"
+},
+{
+  "directory": "D:/download/PBL2-DUT_BIRD-demo-cua-dung/build",
+  "command": "c:\\msys64\\ucrt64\\bin\\g++.exe  @CMakeFiles\\DutBird.dir\\includes_CXX.rsp -g -std=gnu++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\DutBird.dir\\src\\states\\MenuState.cpp.obj -c D:\\download\\PBL2-DUT_BIRD-demo-cua-dung\\PBL2-DUT_BIRD-demo-cua-dung\\src\\states\\MenuState.cpp",
+  "file": "D:/download/PBL2-DUT_BIRD-demo-cua-dung/PBL2-DUT_BIRD-demo-cua-dung/src/states/MenuState.cpp",
+  "output": "CMakeFiles/DutBird.dir/src/states/MenuState.cpp.obj"
+},
+{
+  "directory": "D:/download/PBL2-DUT_BIRD-demo-cua-dung/build",
+  "command": "c:\\msys64\\ucrt64\\bin\\g++.exe  @CMakeFiles\\DutBird.dir\\includes_CXX.rsp -g -std=gnu++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\DutBird.dir\\src\\states\\PauseState.cpp.obj -c D:\\download\\PBL2-DUT_BIRD-demo-cua-dung\\PBL2-DUT_BIRD-demo-cua-dung\\src\\states\\PauseState.cpp",
+  "file": "D:/download/PBL2-DUT_BIRD-demo-cua-dung/PBL2-DUT_BIRD-demo-cua-dung/src/states/PauseState.cpp",
+  "output": "CMakeFiles/DutBird.dir/src/states/PauseState.cpp.obj"
+},
+{
+  "directory": "D:/download/PBL2-DUT_BIRD-demo-cua-dung/build",
+  "command": "c:\\msys64\\ucrt64\\bin\\g++.exe  @CMakeFiles\\DutBird.dir\\includes_CXX.rsp -g -std=gnu++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\DutBird.dir\\src\\states\\PlayState.cpp.obj -c D:\\download\\PBL2-DUT_BIRD-demo-cua-dung\\PBL2-DUT_BIRD-demo-cua-dung\\src\\states\\PlayState.cpp",
+  "file": "D:/download/PBL2-DUT_BIRD-demo-cua-dung/PBL2-DUT_BIRD-demo-cua-dung/src/states/PlayState.cpp",
+  "output": "CMakeFiles/DutBird.dir/src/states/PlayState.cpp.obj"
+},
+{
+  "directory": "D:/download/PBL2-DUT_BIRD-demo-cua-dung/build",
+  "command": "c:\\msys64\\ucrt64\\bin\\g++.exe  @CMakeFiles\\DutBird.dir\\includes_CXX.rsp -g -std=gnu++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\DutBird.dir\\src\\states\\StateMachine.cpp.obj -c D:\\download\\PBL2-DUT_BIRD-demo-cua-dung\\PBL2-DUT_BIRD-demo-cua-dung\\src\\states\\StateMachine.cpp",
+  "file": "D:/download/PBL2-DUT_BIRD-demo-cua-dung/PBL2-DUT_BIRD-demo-cua-dung/src/states/StateMachine.cpp",
+  "output": "CMakeFiles/DutBird.dir/src/states/StateMachine.cpp.obj"
 },
 {
   "directory": "D:/download/PBL2-DUT_BIRD-demo-cua-dung/build",
@@ -46,6 +70,12 @@
   "command": "c:\\msys64\\ucrt64\\bin\\g++.exe  @CMakeFiles\\DutBird.dir\\includes_CXX.rsp -g -std=gnu++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\DutBird.dir\\src\\systems\\PowerUp.cpp.obj -c D:\\download\\PBL2-DUT_BIRD-demo-cua-dung\\PBL2-DUT_BIRD-demo-cua-dung\\src\\systems\\PowerUp.cpp",
   "file": "D:/download/PBL2-DUT_BIRD-demo-cua-dung/PBL2-DUT_BIRD-demo-cua-dung/src/systems/PowerUp.cpp",
   "output": "CMakeFiles/DutBird.dir/src/systems/PowerUp.cpp.obj"
+},
+{
+  "directory": "D:/download/PBL2-DUT_BIRD-demo-cua-dung/build",
+  "command": "c:\\msys64\\ucrt64\\bin\\g++.exe  @CMakeFiles\\DutBird.dir\\includes_CXX.rsp -g -std=gnu++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\DutBird.dir\\src\\systems\\ScoreSystem.cpp.obj -c D:\\download\\PBL2-DUT_BIRD-demo-cua-dung\\PBL2-DUT_BIRD-demo-cua-dung\\src\\systems\\ScoreSystem.cpp",
+  "file": "D:/download/PBL2-DUT_BIRD-demo-cua-dung/PBL2-DUT_BIRD-demo-cua-dung/src/systems/ScoreSystem.cpp",
+  "output": "CMakeFiles/DutBird.dir/src/systems/ScoreSystem.cpp.obj"
 },
 {
   "directory": "D:/download/PBL2-DUT_BIRD-demo-cua-dung/build",

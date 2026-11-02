@@ -146,26 +146,86 @@ CMakeFiles/DutBird.dir/src/main.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/DutBird.dir/src/main.cpp.s"
 	c:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S D:\download\PBL2-DUT_BIRD-demo-cua-dung\PBL2-DUT_BIRD-demo-cua-dung\src\main.cpp -o CMakeFiles\DutBird.dir\src\main.cpp.s
 
-CMakeFiles/DutBird.dir/src/math_lib/MathLib.cpp.obj: CMakeFiles/DutBird.dir/flags.make
-CMakeFiles/DutBird.dir/src/math_lib/MathLib.cpp.obj: CMakeFiles/DutBird.dir/includes_CXX.rsp
-CMakeFiles/DutBird.dir/src/math_lib/MathLib.cpp.obj: D:/download/PBL2-DUT_BIRD-demo-cua-dung/PBL2-DUT_BIRD-demo-cua-dung/src/math_lib/MathLib.cpp
-CMakeFiles/DutBird.dir/src/math_lib/MathLib.cpp.obj: CMakeFiles/DutBird.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=D:\download\PBL2-DUT_BIRD-demo-cua-dung\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/DutBird.dir/src/math_lib/MathLib.cpp.obj"
-	c:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/DutBird.dir/src/math_lib/MathLib.cpp.obj -MF CMakeFiles\DutBird.dir\src\math_lib\MathLib.cpp.obj.d -o CMakeFiles\DutBird.dir\src\math_lib\MathLib.cpp.obj -c D:\download\PBL2-DUT_BIRD-demo-cua-dung\PBL2-DUT_BIRD-demo-cua-dung\src\math_lib\MathLib.cpp
+CMakeFiles/DutBird.dir/src/states/GameOverState.cpp.obj: CMakeFiles/DutBird.dir/flags.make
+CMakeFiles/DutBird.dir/src/states/GameOverState.cpp.obj: CMakeFiles/DutBird.dir/includes_CXX.rsp
+CMakeFiles/DutBird.dir/src/states/GameOverState.cpp.obj: D:/download/PBL2-DUT_BIRD-demo-cua-dung/PBL2-DUT_BIRD-demo-cua-dung/src/states/GameOverState.cpp
+CMakeFiles/DutBird.dir/src/states/GameOverState.cpp.obj: CMakeFiles/DutBird.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=D:\download\PBL2-DUT_BIRD-demo-cua-dung\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/DutBird.dir/src/states/GameOverState.cpp.obj"
+	c:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/DutBird.dir/src/states/GameOverState.cpp.obj -MF CMakeFiles\DutBird.dir\src\states\GameOverState.cpp.obj.d -o CMakeFiles\DutBird.dir\src\states\GameOverState.cpp.obj -c D:\download\PBL2-DUT_BIRD-demo-cua-dung\PBL2-DUT_BIRD-demo-cua-dung\src\states\GameOverState.cpp
 
-CMakeFiles/DutBird.dir/src/math_lib/MathLib.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/DutBird.dir/src/math_lib/MathLib.cpp.i"
-	c:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E D:\download\PBL2-DUT_BIRD-demo-cua-dung\PBL2-DUT_BIRD-demo-cua-dung\src\math_lib\MathLib.cpp > CMakeFiles\DutBird.dir\src\math_lib\MathLib.cpp.i
+CMakeFiles/DutBird.dir/src/states/GameOverState.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/DutBird.dir/src/states/GameOverState.cpp.i"
+	c:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E D:\download\PBL2-DUT_BIRD-demo-cua-dung\PBL2-DUT_BIRD-demo-cua-dung\src\states\GameOverState.cpp > CMakeFiles\DutBird.dir\src\states\GameOverState.cpp.i
 
-CMakeFiles/DutBird.dir/src/math_lib/MathLib.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/DutBird.dir/src/math_lib/MathLib.cpp.s"
-	c:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S D:\download\PBL2-DUT_BIRD-demo-cua-dung\PBL2-DUT_BIRD-demo-cua-dung\src\math_lib\MathLib.cpp -o CMakeFiles\DutBird.dir\src\math_lib\MathLib.cpp.s
+CMakeFiles/DutBird.dir/src/states/GameOverState.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/DutBird.dir/src/states/GameOverState.cpp.s"
+	c:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S D:\download\PBL2-DUT_BIRD-demo-cua-dung\PBL2-DUT_BIRD-demo-cua-dung\src\states\GameOverState.cpp -o CMakeFiles\DutBird.dir\src\states\GameOverState.cpp.s
+
+CMakeFiles/DutBird.dir/src/states/MenuState.cpp.obj: CMakeFiles/DutBird.dir/flags.make
+CMakeFiles/DutBird.dir/src/states/MenuState.cpp.obj: CMakeFiles/DutBird.dir/includes_CXX.rsp
+CMakeFiles/DutBird.dir/src/states/MenuState.cpp.obj: D:/download/PBL2-DUT_BIRD-demo-cua-dung/PBL2-DUT_BIRD-demo-cua-dung/src/states/MenuState.cpp
+CMakeFiles/DutBird.dir/src/states/MenuState.cpp.obj: CMakeFiles/DutBird.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=D:\download\PBL2-DUT_BIRD-demo-cua-dung\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/DutBird.dir/src/states/MenuState.cpp.obj"
+	c:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/DutBird.dir/src/states/MenuState.cpp.obj -MF CMakeFiles\DutBird.dir\src\states\MenuState.cpp.obj.d -o CMakeFiles\DutBird.dir\src\states\MenuState.cpp.obj -c D:\download\PBL2-DUT_BIRD-demo-cua-dung\PBL2-DUT_BIRD-demo-cua-dung\src\states\MenuState.cpp
+
+CMakeFiles/DutBird.dir/src/states/MenuState.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/DutBird.dir/src/states/MenuState.cpp.i"
+	c:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E D:\download\PBL2-DUT_BIRD-demo-cua-dung\PBL2-DUT_BIRD-demo-cua-dung\src\states\MenuState.cpp > CMakeFiles\DutBird.dir\src\states\MenuState.cpp.i
+
+CMakeFiles/DutBird.dir/src/states/MenuState.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/DutBird.dir/src/states/MenuState.cpp.s"
+	c:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S D:\download\PBL2-DUT_BIRD-demo-cua-dung\PBL2-DUT_BIRD-demo-cua-dung\src\states\MenuState.cpp -o CMakeFiles\DutBird.dir\src\states\MenuState.cpp.s
+
+CMakeFiles/DutBird.dir/src/states/PauseState.cpp.obj: CMakeFiles/DutBird.dir/flags.make
+CMakeFiles/DutBird.dir/src/states/PauseState.cpp.obj: CMakeFiles/DutBird.dir/includes_CXX.rsp
+CMakeFiles/DutBird.dir/src/states/PauseState.cpp.obj: D:/download/PBL2-DUT_BIRD-demo-cua-dung/PBL2-DUT_BIRD-demo-cua-dung/src/states/PauseState.cpp
+CMakeFiles/DutBird.dir/src/states/PauseState.cpp.obj: CMakeFiles/DutBird.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=D:\download\PBL2-DUT_BIRD-demo-cua-dung\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/DutBird.dir/src/states/PauseState.cpp.obj"
+	c:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/DutBird.dir/src/states/PauseState.cpp.obj -MF CMakeFiles\DutBird.dir\src\states\PauseState.cpp.obj.d -o CMakeFiles\DutBird.dir\src\states\PauseState.cpp.obj -c D:\download\PBL2-DUT_BIRD-demo-cua-dung\PBL2-DUT_BIRD-demo-cua-dung\src\states\PauseState.cpp
+
+CMakeFiles/DutBird.dir/src/states/PauseState.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/DutBird.dir/src/states/PauseState.cpp.i"
+	c:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E D:\download\PBL2-DUT_BIRD-demo-cua-dung\PBL2-DUT_BIRD-demo-cua-dung\src\states\PauseState.cpp > CMakeFiles\DutBird.dir\src\states\PauseState.cpp.i
+
+CMakeFiles/DutBird.dir/src/states/PauseState.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/DutBird.dir/src/states/PauseState.cpp.s"
+	c:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S D:\download\PBL2-DUT_BIRD-demo-cua-dung\PBL2-DUT_BIRD-demo-cua-dung\src\states\PauseState.cpp -o CMakeFiles\DutBird.dir\src\states\PauseState.cpp.s
+
+CMakeFiles/DutBird.dir/src/states/PlayState.cpp.obj: CMakeFiles/DutBird.dir/flags.make
+CMakeFiles/DutBird.dir/src/states/PlayState.cpp.obj: CMakeFiles/DutBird.dir/includes_CXX.rsp
+CMakeFiles/DutBird.dir/src/states/PlayState.cpp.obj: D:/download/PBL2-DUT_BIRD-demo-cua-dung/PBL2-DUT_BIRD-demo-cua-dung/src/states/PlayState.cpp
+CMakeFiles/DutBird.dir/src/states/PlayState.cpp.obj: CMakeFiles/DutBird.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=D:\download\PBL2-DUT_BIRD-demo-cua-dung\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/DutBird.dir/src/states/PlayState.cpp.obj"
+	c:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/DutBird.dir/src/states/PlayState.cpp.obj -MF CMakeFiles\DutBird.dir\src\states\PlayState.cpp.obj.d -o CMakeFiles\DutBird.dir\src\states\PlayState.cpp.obj -c D:\download\PBL2-DUT_BIRD-demo-cua-dung\PBL2-DUT_BIRD-demo-cua-dung\src\states\PlayState.cpp
+
+CMakeFiles/DutBird.dir/src/states/PlayState.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/DutBird.dir/src/states/PlayState.cpp.i"
+	c:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E D:\download\PBL2-DUT_BIRD-demo-cua-dung\PBL2-DUT_BIRD-demo-cua-dung\src\states\PlayState.cpp > CMakeFiles\DutBird.dir\src\states\PlayState.cpp.i
+
+CMakeFiles/DutBird.dir/src/states/PlayState.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/DutBird.dir/src/states/PlayState.cpp.s"
+	c:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S D:\download\PBL2-DUT_BIRD-demo-cua-dung\PBL2-DUT_BIRD-demo-cua-dung\src\states\PlayState.cpp -o CMakeFiles\DutBird.dir\src\states\PlayState.cpp.s
+
+CMakeFiles/DutBird.dir/src/states/StateMachine.cpp.obj: CMakeFiles/DutBird.dir/flags.make
+CMakeFiles/DutBird.dir/src/states/StateMachine.cpp.obj: CMakeFiles/DutBird.dir/includes_CXX.rsp
+CMakeFiles/DutBird.dir/src/states/StateMachine.cpp.obj: D:/download/PBL2-DUT_BIRD-demo-cua-dung/PBL2-DUT_BIRD-demo-cua-dung/src/states/StateMachine.cpp
+CMakeFiles/DutBird.dir/src/states/StateMachine.cpp.obj: CMakeFiles/DutBird.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=D:\download\PBL2-DUT_BIRD-demo-cua-dung\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object CMakeFiles/DutBird.dir/src/states/StateMachine.cpp.obj"
+	c:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/DutBird.dir/src/states/StateMachine.cpp.obj -MF CMakeFiles\DutBird.dir\src\states\StateMachine.cpp.obj.d -o CMakeFiles\DutBird.dir\src\states\StateMachine.cpp.obj -c D:\download\PBL2-DUT_BIRD-demo-cua-dung\PBL2-DUT_BIRD-demo-cua-dung\src\states\StateMachine.cpp
+
+CMakeFiles/DutBird.dir/src/states/StateMachine.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/DutBird.dir/src/states/StateMachine.cpp.i"
+	c:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E D:\download\PBL2-DUT_BIRD-demo-cua-dung\PBL2-DUT_BIRD-demo-cua-dung\src\states\StateMachine.cpp > CMakeFiles\DutBird.dir\src\states\StateMachine.cpp.i
+
+CMakeFiles/DutBird.dir/src/states/StateMachine.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/DutBird.dir/src/states/StateMachine.cpp.s"
+	c:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S D:\download\PBL2-DUT_BIRD-demo-cua-dung\PBL2-DUT_BIRD-demo-cua-dung\src\states\StateMachine.cpp -o CMakeFiles\DutBird.dir\src\states\StateMachine.cpp.s
 
 CMakeFiles/DutBird.dir/src/systems/PipeSpawn.cpp.obj: CMakeFiles/DutBird.dir/flags.make
 CMakeFiles/DutBird.dir/src/systems/PipeSpawn.cpp.obj: CMakeFiles/DutBird.dir/includes_CXX.rsp
 CMakeFiles/DutBird.dir/src/systems/PipeSpawn.cpp.obj: D:/download/PBL2-DUT_BIRD-demo-cua-dung/PBL2-DUT_BIRD-demo-cua-dung/src/systems/PipeSpawn.cpp
 CMakeFiles/DutBird.dir/src/systems/PipeSpawn.cpp.obj: CMakeFiles/DutBird.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=D:\download\PBL2-DUT_BIRD-demo-cua-dung\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/DutBird.dir/src/systems/PipeSpawn.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=D:\download\PBL2-DUT_BIRD-demo-cua-dung\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Building CXX object CMakeFiles/DutBird.dir/src/systems/PipeSpawn.cpp.obj"
 	c:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/DutBird.dir/src/systems/PipeSpawn.cpp.obj -MF CMakeFiles\DutBird.dir\src\systems\PipeSpawn.cpp.obj.d -o CMakeFiles\DutBird.dir\src\systems\PipeSpawn.cpp.obj -c D:\download\PBL2-DUT_BIRD-demo-cua-dung\PBL2-DUT_BIRD-demo-cua-dung\src\systems\PipeSpawn.cpp
 
 CMakeFiles/DutBird.dir/src/systems/PipeSpawn.cpp.i: cmake_force
@@ -180,7 +240,7 @@ CMakeFiles/DutBird.dir/src/systems/PowerUp.cpp.obj: CMakeFiles/DutBird.dir/flags
 CMakeFiles/DutBird.dir/src/systems/PowerUp.cpp.obj: CMakeFiles/DutBird.dir/includes_CXX.rsp
 CMakeFiles/DutBird.dir/src/systems/PowerUp.cpp.obj: D:/download/PBL2-DUT_BIRD-demo-cua-dung/PBL2-DUT_BIRD-demo-cua-dung/src/systems/PowerUp.cpp
 CMakeFiles/DutBird.dir/src/systems/PowerUp.cpp.obj: CMakeFiles/DutBird.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=D:\download\PBL2-DUT_BIRD-demo-cua-dung\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/DutBird.dir/src/systems/PowerUp.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=D:\download\PBL2-DUT_BIRD-demo-cua-dung\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Building CXX object CMakeFiles/DutBird.dir/src/systems/PowerUp.cpp.obj"
 	c:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/DutBird.dir/src/systems/PowerUp.cpp.obj -MF CMakeFiles\DutBird.dir\src\systems\PowerUp.cpp.obj.d -o CMakeFiles\DutBird.dir\src\systems\PowerUp.cpp.obj -c D:\download\PBL2-DUT_BIRD-demo-cua-dung\PBL2-DUT_BIRD-demo-cua-dung\src\systems\PowerUp.cpp
 
 CMakeFiles/DutBird.dir/src/systems/PowerUp.cpp.i: cmake_force
@@ -191,11 +251,26 @@ CMakeFiles/DutBird.dir/src/systems/PowerUp.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/DutBird.dir/src/systems/PowerUp.cpp.s"
 	c:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S D:\download\PBL2-DUT_BIRD-demo-cua-dung\PBL2-DUT_BIRD-demo-cua-dung\src\systems\PowerUp.cpp -o CMakeFiles\DutBird.dir\src\systems\PowerUp.cpp.s
 
+CMakeFiles/DutBird.dir/src/systems/ScoreSystem.cpp.obj: CMakeFiles/DutBird.dir/flags.make
+CMakeFiles/DutBird.dir/src/systems/ScoreSystem.cpp.obj: CMakeFiles/DutBird.dir/includes_CXX.rsp
+CMakeFiles/DutBird.dir/src/systems/ScoreSystem.cpp.obj: D:/download/PBL2-DUT_BIRD-demo-cua-dung/PBL2-DUT_BIRD-demo-cua-dung/src/systems/ScoreSystem.cpp
+CMakeFiles/DutBird.dir/src/systems/ScoreSystem.cpp.obj: CMakeFiles/DutBird.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=D:\download\PBL2-DUT_BIRD-demo-cua-dung\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Building CXX object CMakeFiles/DutBird.dir/src/systems/ScoreSystem.cpp.obj"
+	c:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/DutBird.dir/src/systems/ScoreSystem.cpp.obj -MF CMakeFiles\DutBird.dir\src\systems\ScoreSystem.cpp.obj.d -o CMakeFiles\DutBird.dir\src\systems\ScoreSystem.cpp.obj -c D:\download\PBL2-DUT_BIRD-demo-cua-dung\PBL2-DUT_BIRD-demo-cua-dung\src\systems\ScoreSystem.cpp
+
+CMakeFiles/DutBird.dir/src/systems/ScoreSystem.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/DutBird.dir/src/systems/ScoreSystem.cpp.i"
+	c:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E D:\download\PBL2-DUT_BIRD-demo-cua-dung\PBL2-DUT_BIRD-demo-cua-dung\src\systems\ScoreSystem.cpp > CMakeFiles\DutBird.dir\src\systems\ScoreSystem.cpp.i
+
+CMakeFiles/DutBird.dir/src/systems/ScoreSystem.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/DutBird.dir/src/systems/ScoreSystem.cpp.s"
+	c:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S D:\download\PBL2-DUT_BIRD-demo-cua-dung\PBL2-DUT_BIRD-demo-cua-dung\src\systems\ScoreSystem.cpp -o CMakeFiles\DutBird.dir\src\systems\ScoreSystem.cpp.s
+
 CMakeFiles/DutBird.dir/src/systems/collisionmanage.cpp.obj: CMakeFiles/DutBird.dir/flags.make
 CMakeFiles/DutBird.dir/src/systems/collisionmanage.cpp.obj: CMakeFiles/DutBird.dir/includes_CXX.rsp
 CMakeFiles/DutBird.dir/src/systems/collisionmanage.cpp.obj: D:/download/PBL2-DUT_BIRD-demo-cua-dung/PBL2-DUT_BIRD-demo-cua-dung/src/systems/collisionmanage.cpp
 CMakeFiles/DutBird.dir/src/systems/collisionmanage.cpp.obj: CMakeFiles/DutBird.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=D:\download\PBL2-DUT_BIRD-demo-cua-dung\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/DutBird.dir/src/systems/collisionmanage.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=D:\download\PBL2-DUT_BIRD-demo-cua-dung\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_14) "Building CXX object CMakeFiles/DutBird.dir/src/systems/collisionmanage.cpp.obj"
 	c:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/DutBird.dir/src/systems/collisionmanage.cpp.obj -MF CMakeFiles\DutBird.dir\src\systems\collisionmanage.cpp.obj.d -o CMakeFiles\DutBird.dir\src\systems\collisionmanage.cpp.obj -c D:\download\PBL2-DUT_BIRD-demo-cua-dung\PBL2-DUT_BIRD-demo-cua-dung\src\systems\collisionmanage.cpp
 
 CMakeFiles/DutBird.dir/src/systems/collisionmanage.cpp.i: cmake_force
@@ -213,9 +288,14 @@ DutBird_OBJECTS = \
 "CMakeFiles/DutBird.dir/src/entities/Ground.cpp.obj" \
 "CMakeFiles/DutBird.dir/src/entities/Pipe.cpp.obj" \
 "CMakeFiles/DutBird.dir/src/main.cpp.obj" \
-"CMakeFiles/DutBird.dir/src/math_lib/MathLib.cpp.obj" \
+"CMakeFiles/DutBird.dir/src/states/GameOverState.cpp.obj" \
+"CMakeFiles/DutBird.dir/src/states/MenuState.cpp.obj" \
+"CMakeFiles/DutBird.dir/src/states/PauseState.cpp.obj" \
+"CMakeFiles/DutBird.dir/src/states/PlayState.cpp.obj" \
+"CMakeFiles/DutBird.dir/src/states/StateMachine.cpp.obj" \
 "CMakeFiles/DutBird.dir/src/systems/PipeSpawn.cpp.obj" \
 "CMakeFiles/DutBird.dir/src/systems/PowerUp.cpp.obj" \
+"CMakeFiles/DutBird.dir/src/systems/ScoreSystem.cpp.obj" \
 "CMakeFiles/DutBird.dir/src/systems/collisionmanage.cpp.obj"
 
 # External object files for target DutBird
@@ -226,9 +306,14 @@ DutBird.exe: CMakeFiles/DutBird.dir/src/entities/Bird.cpp.obj
 DutBird.exe: CMakeFiles/DutBird.dir/src/entities/Ground.cpp.obj
 DutBird.exe: CMakeFiles/DutBird.dir/src/entities/Pipe.cpp.obj
 DutBird.exe: CMakeFiles/DutBird.dir/src/main.cpp.obj
-DutBird.exe: CMakeFiles/DutBird.dir/src/math_lib/MathLib.cpp.obj
+DutBird.exe: CMakeFiles/DutBird.dir/src/states/GameOverState.cpp.obj
+DutBird.exe: CMakeFiles/DutBird.dir/src/states/MenuState.cpp.obj
+DutBird.exe: CMakeFiles/DutBird.dir/src/states/PauseState.cpp.obj
+DutBird.exe: CMakeFiles/DutBird.dir/src/states/PlayState.cpp.obj
+DutBird.exe: CMakeFiles/DutBird.dir/src/states/StateMachine.cpp.obj
 DutBird.exe: CMakeFiles/DutBird.dir/src/systems/PipeSpawn.cpp.obj
 DutBird.exe: CMakeFiles/DutBird.dir/src/systems/PowerUp.cpp.obj
+DutBird.exe: CMakeFiles/DutBird.dir/src/systems/ScoreSystem.cpp.obj
 DutBird.exe: CMakeFiles/DutBird.dir/src/systems/collisionmanage.cpp.obj
 DutBird.exe: CMakeFiles/DutBird.dir/build.make
 DutBird.exe: C:/msys64/ucrt64/lib/libsfml-graphics.dll.a
@@ -238,7 +323,7 @@ DutBird.exe: C:/msys64/ucrt64/lib/libsfml-system.dll.a
 DutBird.exe: CMakeFiles/DutBird.dir/linkLibs.rsp
 DutBird.exe: CMakeFiles/DutBird.dir/objects1.rsp
 DutBird.exe: CMakeFiles/DutBird.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=D:\download\PBL2-DUT_BIRD-demo-cua-dung\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Linking CXX executable DutBird.exe"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=D:\download\PBL2-DUT_BIRD-demo-cua-dung\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_15) "Linking CXX executable DutBird.exe"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles\DutBird.dir\link.txt --verbose=$(VERBOSE)
 	"C:\Program Files\CMake\bin\cmake.exe" -E copy_if_different C:/msys64/ucrt64/bin/libsfml-graphics-3.dll C:/msys64/ucrt64/bin/libsfml-window-3.dll C:/msys64/ucrt64/bin/libsfml-audio-3.dll C:/msys64/ucrt64/bin/libsfml-system-3.dll D:/download/PBL2-DUT_BIRD-demo-cua-dung/build
 	"C:\Program Files\CMake\bin\cmake.exe" -E copy_if_different c:/msys64/ucrt64/bin/libfreetype-6.dll D:/download/PBL2-DUT_BIRD-demo-cua-dung/build

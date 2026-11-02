@@ -299,10 +299,34 @@ CMakeFiles/DutBird.dir/src/core/Game.cpp.obj: \
  D:/download/PBL2-DUT_BIRD-demo-cua-dung/PBL2-DUT_BIRD-demo-cua-dung/include/core/GameConfig.hpp \
  D:/download/PBL2-DUT_BIRD-demo-cua-dung/PBL2-DUT_BIRD-demo-cua-dung/include/entities/Bird.hpp \
  D:/download/PBL2-DUT_BIRD-demo-cua-dung/PBL2-DUT_BIRD-demo-cua-dung/include/core/GameConfig.hpp \
+ C:/msys64/ucrt64/include/c++/16.2.0/cmath \
+ C:/msys64/ucrt64/include/math.h \
+ C:/msys64/ucrt64/include/c++/16.2.0/bits/specfun.h \
+ C:/msys64/ucrt64/include/c++/16.2.0/tr1/gamma.tcc \
+ C:/msys64/ucrt64/include/c++/16.2.0/tr1/special_function_util.h \
+ C:/msys64/ucrt64/include/c++/16.2.0/tr1/bessel_function.tcc \
+ C:/msys64/ucrt64/include/c++/16.2.0/tr1/beta_function.tcc \
+ C:/msys64/ucrt64/include/c++/16.2.0/tr1/ell_integral.tcc \
+ C:/msys64/ucrt64/include/c++/16.2.0/tr1/exp_integral.tcc \
+ C:/msys64/ucrt64/include/c++/16.2.0/tr1/hypergeometric.tcc \
+ C:/msys64/ucrt64/include/c++/16.2.0/tr1/legendre_function.tcc \
+ C:/msys64/ucrt64/include/c++/16.2.0/tr1/modified_bessel_func.tcc \
+ C:/msys64/ucrt64/include/c++/16.2.0/tr1/poly_hermite.tcc \
+ C:/msys64/ucrt64/include/c++/16.2.0/tr1/poly_laguerre.tcc \
+ C:/msys64/ucrt64/include/c++/16.2.0/tr1/riemann_zeta.tcc \
  D:/download/PBL2-DUT_BIRD-demo-cua-dung/PBL2-DUT_BIRD-demo-cua-dung/include/entities/Ground.hpp \
  D:/download/PBL2-DUT_BIRD-demo-cua-dung/PBL2-DUT_BIRD-demo-cua-dung/include/entities/Pipe.hpp \
  D:/download/PBL2-DUT_BIRD-demo-cua-dung/PBL2-DUT_BIRD-demo-cua-dung/include/systems/PipeSpawn.hpp \
- D:/download/PBL2-DUT_BIRD-demo-cua-dung/PBL2-DUT_BIRD-demo-cua-dung/include/math_lib/MathLib.hpp \
+ D:/download/PBL2-DUT_BIRD-demo-cua-dung/PBL2-DUT_BIRD-demo-cua-dung/include/datastructures/my_queue.hpp \
  D:/download/PBL2-DUT_BIRD-demo-cua-dung/PBL2-DUT_BIRD-demo-cua-dung/include/systems/collisionmanage.hpp \
  D:/download/PBL2-DUT_BIRD-demo-cua-dung/PBL2-DUT_BIRD-demo-cua-dung/include/systems/PowerUp.hpp \
- C:/msys64/ucrt64/include/c++/16.2.0/iostream
+ D:/download/PBL2-DUT_BIRD-demo-cua-dung/PBL2-DUT_BIRD-demo-cua-dung/include/states/StateMachine.hpp \
+ D:/download/PBL2-DUT_BIRD-demo-cua-dung/PBL2-DUT_BIRD-demo-cua-dung/include/states/GameState.hpp \
+ C:/msys64/ucrt64/include/c++/16.2.0/iostream \
+ D:/download/PBL2-DUT_BIRD-demo-cua-dung/PBL2-DUT_BIRD-demo-cua-dung/include/states/MenuState.hpp \
+ C:/msys64/ucrt64/include/c++/16.2.0/algorithm \
+ C:/msys64/ucrt64/include/c++/16.2.0/bits/stl_algo.h \
+ C:/msys64/ucrt64/include/c++/16.2.0/bits/algorithmfwd.h \
+ C:/msys64/ucrt64/include/c++/16.2.0/bits/stl_heap.h \
+ C:/msys64/ucrt64/include/c++/16.2.0/bits/uniform_int_dist.h \
+ C:/msys64/ucrt64/include/c++/16.2.0/pstl/glue_algorithm_defs.h

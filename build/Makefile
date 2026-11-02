@@ -248,29 +248,125 @@ src/main.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\DutBird.dir\build.make CMakeFiles/DutBird.dir/src/main.cpp.s
 .PHONY : src/main.cpp.s
 
-src/math_lib/MathLib.obj: src/math_lib/MathLib.cpp.obj
-.PHONY : src/math_lib/MathLib.obj
+src/states/GameOverState.obj: src/states/GameOverState.cpp.obj
+.PHONY : src/states/GameOverState.obj
 
 # target to build an object file
-src/math_lib/MathLib.cpp.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\DutBird.dir\build.make CMakeFiles/DutBird.dir/src/math_lib/MathLib.cpp.obj
-.PHONY : src/math_lib/MathLib.cpp.obj
+src/states/GameOverState.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\DutBird.dir\build.make CMakeFiles/DutBird.dir/src/states/GameOverState.cpp.obj
+.PHONY : src/states/GameOverState.cpp.obj
 
-src/math_lib/MathLib.i: src/math_lib/MathLib.cpp.i
-.PHONY : src/math_lib/MathLib.i
+src/states/GameOverState.i: src/states/GameOverState.cpp.i
+.PHONY : src/states/GameOverState.i
 
 # target to preprocess a source file
-src/math_lib/MathLib.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\DutBird.dir\build.make CMakeFiles/DutBird.dir/src/math_lib/MathLib.cpp.i
-.PHONY : src/math_lib/MathLib.cpp.i
+src/states/GameOverState.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\DutBird.dir\build.make CMakeFiles/DutBird.dir/src/states/GameOverState.cpp.i
+.PHONY : src/states/GameOverState.cpp.i
 
-src/math_lib/MathLib.s: src/math_lib/MathLib.cpp.s
-.PHONY : src/math_lib/MathLib.s
+src/states/GameOverState.s: src/states/GameOverState.cpp.s
+.PHONY : src/states/GameOverState.s
 
 # target to generate assembly for a file
-src/math_lib/MathLib.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\DutBird.dir\build.make CMakeFiles/DutBird.dir/src/math_lib/MathLib.cpp.s
-.PHONY : src/math_lib/MathLib.cpp.s
+src/states/GameOverState.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\DutBird.dir\build.make CMakeFiles/DutBird.dir/src/states/GameOverState.cpp.s
+.PHONY : src/states/GameOverState.cpp.s
+
+src/states/MenuState.obj: src/states/MenuState.cpp.obj
+.PHONY : src/states/MenuState.obj
+
+# target to build an object file
+src/states/MenuState.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\DutBird.dir\build.make CMakeFiles/DutBird.dir/src/states/MenuState.cpp.obj
+.PHONY : src/states/MenuState.cpp.obj
+
+src/states/MenuState.i: src/states/MenuState.cpp.i
+.PHONY : src/states/MenuState.i
+
+# target to preprocess a source file
+src/states/MenuState.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\DutBird.dir\build.make CMakeFiles/DutBird.dir/src/states/MenuState.cpp.i
+.PHONY : src/states/MenuState.cpp.i
+
+src/states/MenuState.s: src/states/MenuState.cpp.s
+.PHONY : src/states/MenuState.s
+
+# target to generate assembly for a file
+src/states/MenuState.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\DutBird.dir\build.make CMakeFiles/DutBird.dir/src/states/MenuState.cpp.s
+.PHONY : src/states/MenuState.cpp.s
+
+src/states/PauseState.obj: src/states/PauseState.cpp.obj
+.PHONY : src/states/PauseState.obj
+
+# target to build an object file
+src/states/PauseState.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\DutBird.dir\build.make CMakeFiles/DutBird.dir/src/states/PauseState.cpp.obj
+.PHONY : src/states/PauseState.cpp.obj
+
+src/states/PauseState.i: src/states/PauseState.cpp.i
+.PHONY : src/states/PauseState.i
+
+# target to preprocess a source file
+src/states/PauseState.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\DutBird.dir\build.make CMakeFiles/DutBird.dir/src/states/PauseState.cpp.i
+.PHONY : src/states/PauseState.cpp.i
+
+src/states/PauseState.s: src/states/PauseState.cpp.s
+.PHONY : src/states/PauseState.s
+
+# target to generate assembly for a file
+src/states/PauseState.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\DutBird.dir\build.make CMakeFiles/DutBird.dir/src/states/PauseState.cpp.s
+.PHONY : src/states/PauseState.cpp.s
+
+src/states/PlayState.obj: src/states/PlayState.cpp.obj
+.PHONY : src/states/PlayState.obj
+
+# target to build an object file
+src/states/PlayState.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\DutBird.dir\build.make CMakeFiles/DutBird.dir/src/states/PlayState.cpp.obj
+.PHONY : src/states/PlayState.cpp.obj
+
+src/states/PlayState.i: src/states/PlayState.cpp.i
+.PHONY : src/states/PlayState.i
+
+# target to preprocess a source file
+src/states/PlayState.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\DutBird.dir\build.make CMakeFiles/DutBird.dir/src/states/PlayState.cpp.i
+.PHONY : src/states/PlayState.cpp.i
+
+src/states/PlayState.s: src/states/PlayState.cpp.s
+.PHONY : src/states/PlayState.s
+
+# target to generate assembly for a file
+src/states/PlayState.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\DutBird.dir\build.make CMakeFiles/DutBird.dir/src/states/PlayState.cpp.s
+.PHONY : src/states/PlayState.cpp.s
+
+src/states/StateMachine.obj: src/states/StateMachine.cpp.obj
+.PHONY : src/states/StateMachine.obj
+
+# target to build an object file
+src/states/StateMachine.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\DutBird.dir\build.make CMakeFiles/DutBird.dir/src/states/StateMachine.cpp.obj
+.PHONY : src/states/StateMachine.cpp.obj
+
+src/states/StateMachine.i: src/states/StateMachine.cpp.i
+.PHONY : src/states/StateMachine.i
+
+# target to preprocess a source file
+src/states/StateMachine.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\DutBird.dir\build.make CMakeFiles/DutBird.dir/src/states/StateMachine.cpp.i
+.PHONY : src/states/StateMachine.cpp.i
+
+src/states/StateMachine.s: src/states/StateMachine.cpp.s
+.PHONY : src/states/StateMachine.s
+
+# target to generate assembly for a file
+src/states/StateMachine.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\DutBird.dir\build.make CMakeFiles/DutBird.dir/src/states/StateMachine.cpp.s
+.PHONY : src/states/StateMachine.cpp.s
 
 src/systems/PipeSpawn.obj: src/systems/PipeSpawn.cpp.obj
 .PHONY : src/systems/PipeSpawn.obj
@@ -320,6 +416,30 @@ src/systems/PowerUp.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\DutBird.dir\build.make CMakeFiles/DutBird.dir/src/systems/PowerUp.cpp.s
 .PHONY : src/systems/PowerUp.cpp.s
 
+src/systems/ScoreSystem.obj: src/systems/ScoreSystem.cpp.obj
+.PHONY : src/systems/ScoreSystem.obj
+
+# target to build an object file
+src/systems/ScoreSystem.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\DutBird.dir\build.make CMakeFiles/DutBird.dir/src/systems/ScoreSystem.cpp.obj
+.PHONY : src/systems/ScoreSystem.cpp.obj
+
+src/systems/ScoreSystem.i: src/systems/ScoreSystem.cpp.i
+.PHONY : src/systems/ScoreSystem.i
+
+# target to preprocess a source file
+src/systems/ScoreSystem.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\DutBird.dir\build.make CMakeFiles/DutBird.dir/src/systems/ScoreSystem.cpp.i
+.PHONY : src/systems/ScoreSystem.cpp.i
+
+src/systems/ScoreSystem.s: src/systems/ScoreSystem.cpp.s
+.PHONY : src/systems/ScoreSystem.s
+
+# target to generate assembly for a file
+src/systems/ScoreSystem.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\DutBird.dir\build.make CMakeFiles/DutBird.dir/src/systems/ScoreSystem.cpp.s
+.PHONY : src/systems/ScoreSystem.cpp.s
+
 src/systems/collisionmanage.obj: src/systems/collisionmanage.cpp.obj
 .PHONY : src/systems/collisionmanage.obj
 
@@ -368,15 +488,30 @@ help:
 	@echo ... src/main.obj
 	@echo ... src/main.i
 	@echo ... src/main.s
-	@echo ... src/math_lib/MathLib.obj
-	@echo ... src/math_lib/MathLib.i
-	@echo ... src/math_lib/MathLib.s
+	@echo ... src/states/GameOverState.obj
+	@echo ... src/states/GameOverState.i
+	@echo ... src/states/GameOverState.s
+	@echo ... src/states/MenuState.obj
+	@echo ... src/states/MenuState.i
+	@echo ... src/states/MenuState.s
+	@echo ... src/states/PauseState.obj
+	@echo ... src/states/PauseState.i
+	@echo ... src/states/PauseState.s
+	@echo ... src/states/PlayState.obj
+	@echo ... src/states/PlayState.i
+	@echo ... src/states/PlayState.s
+	@echo ... src/states/StateMachine.obj
+	@echo ... src/states/StateMachine.i
+	@echo ... src/states/StateMachine.s
 	@echo ... src/systems/PipeSpawn.obj
 	@echo ... src/systems/PipeSpawn.i
 	@echo ... src/systems/PipeSpawn.s
 	@echo ... src/systems/PowerUp.obj
 	@echo ... src/systems/PowerUp.i
 	@echo ... src/systems/PowerUp.s
+	@echo ... src/systems/ScoreSystem.obj
+	@echo ... src/systems/ScoreSystem.i
+	@echo ... src/systems/ScoreSystem.s
 	@echo ... src/systems/collisionmanage.obj
 	@echo ... src/systems/collisionmanage.i
 	@echo ... src/systems/collisionmanage.s

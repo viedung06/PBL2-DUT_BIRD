@@ -22,6 +22,8 @@ include_directories(include)
 file(GLOB_RECURSE SOURCES 
     "src/*.cpp"
 )
+# Tự động copy thư mục assets vào thư mục build (nơi chứa file exe) sau khi biên dịch
+file(COPY ${CMAKE_SOURCE_DIR}/assets DESTINATION ${CMAKE_BINARY_DIR})
 
 # Tự động hỗ trợ các đường dẫn MSYS2 phổ biến trên Windows nếu chưa thiết lập
 if(WIN32)
@@ -32,7 +34,8 @@ endif()
 find_package(SFML 3 COMPONENTS Graphics Window System Audio REQUIRED)
 
 # Tạo file thực thi
-add_executable(${PROJECT_NAME} ${SOURCES})
+add_executable(${PROJECT_NAME} ${SOURCES}
+    src/systems/ScoreSystem.cpp)
 
 target_include_directories(${PROJECT_NAME} PRIVATE include)
 

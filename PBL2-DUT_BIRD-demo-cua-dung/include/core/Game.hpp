@@ -8,7 +8,8 @@
 #include "systems/PipeSpawn.hpp"
 #include "systems/collisionmanage.hpp"
 #include "systems/PowerUp.hpp"
-
+#include "states/StateMachine.hpp"
+#include <cmath>
 namespace core {
 
 class Game {
@@ -42,6 +43,7 @@ private:
     entities::Pipe m_pipe;
     systems::PipeSpawnerSystem m_pipespawner;
     systems::PowerUpSystem m_powerUpSystem;
+    states::StateMachine m_stateMachine;
 };
 
 } // namespace core

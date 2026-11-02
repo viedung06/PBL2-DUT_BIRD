@@ -1,6 +1,4 @@
 #include "entities/Ground.hpp"
-#include "math_lib/MathLib.hpp"
-
 namespace entities {
 
 Ground::Ground() {
@@ -36,11 +34,11 @@ void Ground::setTexture(const sf::Texture& texture) {
     m_sprite->setTextureRect(sf::IntRect({0, 0}, {static_cast<int>(m_width), static_cast<int>(m_height)}));
 }
 
-void Ground::update(float dt) {
+void Ground::update(float dt,float speed) {
     if(m_isPaused){
         return;
     }
-    m_offsetX += m_speed * dt;
+    m_offsetX += speed * dt;
     if (m_sprite.has_value() && m_texturePtr != nullptr) {
         float textureWidth = static_cast<float>(m_texturePtr->getSize().x);
         if (textureWidth > 0.0f && m_offsetX >= textureWidth) {
@@ -77,22 +75,13 @@ sf::FloatRect Ground::getHitbox() const {
     // Áp dụng co lùi biên trên của mặt đất (SFML 3: sf::FloatRect(position, size))
     return sf::FloatRect(
         {0.0f, m_posY + GameConfig::HITBOX_GROUND_INSET_Y},
-        {m_width, math_lib::max(0.0f, m_height - GameConfig::HITBOX_GROUND_INSET_Y)}
+        {m_width, std::max(0.0f, m_height - GameConfig::HITBOX_GROUND_INSET_Y)}
     );
 }
 
 sf::FloatRect Ground::getBounds() const {
     return sf::FloatRect({0.0f, m_posY}, {m_width, m_height});
 }
-
-float Ground::getSpeed() const {
-    return m_speed;
-}
-
-void Ground::setSpeed(float speed) {
-    m_speed = speed;
-}
-
 float Ground::getOffsetY() const {
     return m_posY;
 }
