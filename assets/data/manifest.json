@@ -1,0 +1,24 @@
+{
+  "textures": {
+    "bird.parrot": "assets/textures/bird/bird_parrot.png",
+    "pipe.metal": "assets/textures/pipe/pipe_metal.png",
+    "ground.metal": "assets/textures/ground/ground_metal.png",
+    "background.city_dusk": "assets/textures/background/city_dusk.jpg",
+    "background.dut": "assets/textures/background/dut_background.jpg",
+    "ui.board_panel": "assets/textures/ui/board_panel.png",
+    "gift.classic": "assets/textures/gift/gift_classic.png",
+    "gift.cyber": "assets/textures/gift/gift_cyber.png",
+    "gift.mystery": "assets/textures/gift/gift_mystery.png"
+  },
+  "sounds": {
+    "flap": "assets/sounds/flap.wav",
+    "point": "assets/sounds/point.wav",
+    "hit": "assets/sounds/hit.wav",
+    "die": "assets/sounds/die.wav",
+    "click": "assets/sounds/click.wav"
+  },
+  "fonts": {
+    "main": "assets/fonts/arial.ttf"
+  }
+}
+

@@ -1,3 +1,0 @@
-D:/download/PBL2-DUT_BIRD-demo-cua-dung/build/CMakeFiles/DutBird.dir
-D:/download/PBL2-DUT_BIRD-demo-cua-dung/build/CMakeFiles/edit_cache.dir
-D:/download/PBL2-DUT_BIRD-demo-cua-dung/build/CMakeFiles/rebuild_cache.dir
