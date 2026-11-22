@@ -1,0 +1,33 @@
+{
+  "default_difficulty": "normal",
+  "presets": [
+    {
+      "id": "easy",
+      "name": "EASY",
+      "gapSize": 160.0,
+      "pipeSpeed": 150.0,
+      "spawnInterval": 1.8,
+      "rateGift": 0.20,
+      "scoreMultiplier": 1
+    },
+    {
+      "id": "normal",
+      "name": "NORMAL",
+      "gapSize": 140.0,
+      "pipeSpeed": 180.0,
+      "spawnInterval": 1.5,
+      "rateGift": 0.10,
+      "scoreMultiplier": 1
+    },
+    {
+      "id": "hard",
+      "name": "HARD",
+      "gapSize": 120.0,
+      "pipeSpeed": 220.0,
+      "spawnInterval": 1.2,
+      "rateGift": 0.05,
+      "scoreMultiplier": 2
+    }
+  ]
+}
+

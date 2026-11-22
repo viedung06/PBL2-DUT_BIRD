@@ -1,0 +1,32 @@
+{
+  "skins": [
+    {
+      "id": "gift.classic",
+      "category": "gift",
+      "name": "Classic",
+      "theme": "classic",
+      "textureKey": "gift.classic",
+      "price": 0,
+      "unlocked": true
+    },
+    {
+      "id": "gift.cyber",
+      "category": "gift",
+      "name": "Cyber",
+      "theme": "cyber",
+      "textureKey": "gift.cyber",
+      "price": 100,
+      "unlocked": false
+    },
+    {
+      "id": "gift.mystery",
+      "category": "gift",
+      "name": "Mystery",
+      "theme": "mystery",
+      "textureKey": "gift.mystery",
+      "price": 200,
+      "unlocked": false
+    }
+  ]
+}
+

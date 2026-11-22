@@ -4,5 +4,5 @@
   "backgroundTheme": "background.dut",
   "masterVolume": 100,
   "sfxVolume": 100,
-  "muted": false
+  "muted": true
 }
