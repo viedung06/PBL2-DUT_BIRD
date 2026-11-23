@@ -1,4 +1,4 @@
-#include "systems/ScoreSystem.hpp"
+#include "systems/ScoreSystem.h"
 #include <fstream>
 #include <iostream>
 #include <algorithm>
@@ -58,28 +58,7 @@ void ScoreSystem::submitCurrentScore() {
 }
 
 void ScoreSystem::loadScores() {
-    m_topScores.clear();
-    std::ifstream inFile(m_filePath);
-    if (inFile.is_open()) {
-        int val = 0;
-        while (inFile >> val) {
-            m_topScores.push_back(val);
-        }
-    }
-
-    // Nếu rỗng và là normal, đọc file cũ assets/highscores.txt nếu có
-    if (m_topScores.empty() && m_difficultyId == "normal") {
-        std::ifstream oldFile("assets/highscores.txt");
-        int val = 0;
-        if (oldFile.is_open() && (oldFile >> val)) {
-            m_topScores.push_back(val);
-        }
-    }
-
-    std::sort(m_topScores.begin(), m_topScores.end(), std::greater<int>());
-    if (m_topScores.size() > 10) {
-        m_topScores.resize(10);
-    }
+    m_topScores = getTop10ForDifficulty(m_difficultyId);
 }
 
 void ScoreSystem::saveScores() const {
@@ -102,12 +81,6 @@ std::vector<int> ScoreSystem::getTop10ForDifficulty(const std::string& difficult
         while (inFile >> val) {
             list.push_back(val);
         }
-    } else if (difficultyId == "normal") {
-        std::ifstream oldFile("assets/highscores.txt");
-        int val = 0;
-        if (oldFile.is_open() && (oldFile >> val)) {
-            list.push_back(val);
-        }
     }
 
     std::sort(list.begin(), list.end(), std::greater<int>());
@@ -115,6 +88,14 @@ std::vector<int> ScoreSystem::getTop10ForDifficulty(const std::string& difficult
         list.resize(10);
     }
     return list;
+}
+
+const std::string& ScoreSystem::getDifficulty() const noexcept {
+    return m_difficultyId;
+}
+
+const std::vector<int>& ScoreSystem::getTop10Scores() const {
+    return m_topScores;
 }
 
 } // namespace systems

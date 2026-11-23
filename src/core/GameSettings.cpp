@@ -1,4 +1,5 @@
-#include "core/GameSettings.hpp"
+#include "core/GameSettings.h"
+#include "core/AssetManager.h"
 #include <fstream>
 #include <iostream>
 #include <sstream>
@@ -85,6 +86,13 @@ void GameSettings::cycleBackground() {
     } else {
         backgroundTheme = "background.city_dusk";
     }
+    save();
+}
+
+void GameSettings::toggleMuteAndSave() {
+    auto& am = AssetManager::getInstance();
+    am.toggleMute();
+    muted = am.isMuted();
     save();
 }
 

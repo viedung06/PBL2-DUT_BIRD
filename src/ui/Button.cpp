@@ -1,4 +1,4 @@
-#include "ui/Button.hpp"
+#include "ui/Button.h"
 
 namespace ui {
 
@@ -85,6 +85,14 @@ void Button::render(sf::RenderTarget& target) const {
     if (m_text.has_value()) {
         target.draw(*m_text);
     }
+}
+
+bool Button::isHovered() const {
+    return m_isHovered;
+}
+
+void Button::setCallback(std::function<void()> callback) {
+    m_onClick = std::move(callback);
 }
 
 } // namespace ui

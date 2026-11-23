@@ -1,4 +1,4 @@
-#include"core/Game.hpp"
+#include "core/Game.h"
 int main(){
     core::Game game;
     game.run();

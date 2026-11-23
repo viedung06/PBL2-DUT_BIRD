@@ -7,14 +7,6 @@
 namespace systems {
 
 /**
- * @brief Cấu trúc mục điểm số trong bảng xếp hạng Top 10
- */
-struct LeaderboardEntry {
-    int score{0};
-    std::string date{""};
-};
-
-/**
  * @brief Hệ thống quản lý điểm số và lưu trữ bảng xếp hạng Top 10 theo từng cấp độ khó.
  */
 class ScoreSystem {
@@ -23,7 +15,7 @@ public:
     ~ScoreSystem() = default;
 
     void setDifficulty(const std::string& difficultyId);
-    const std::string& getDifficulty() const noexcept { return m_difficultyId; }
+    const std::string& getDifficulty() const noexcept;
 
     void addScore(int points = 1);
     int getCurrentScore() const noexcept;
@@ -31,7 +23,7 @@ public:
     void resetCurrentScore() noexcept;
 
     // Bảng xếp hạng Top 10
-    const std::vector<int>& getTop10Scores() const { return m_topScores; }
+    const std::vector<int>& getTop10Scores() const;
     void submitCurrentScore(); // Đưa điểm hiện tại vào Top 10 và lưu file
 
     void loadScores();
@@ -42,7 +34,6 @@ public:
 private:
     static std::string getFilePathForDifficulty(const std::string& diffId);
 
-private:
     int m_currentScore{0};
     std::string m_difficultyId{"normal"};
     std::string m_filePath;

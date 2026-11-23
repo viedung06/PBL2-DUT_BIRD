@@ -1,9 +1,9 @@
-#include "core/Game.hpp"
+#include "core/Game.h"
 #include <iostream>
 #include <string>
-#include "states/MenuState.hpp"
-#include "core/AssetManager.hpp"
-#include "core/GameSettings.hpp"
+#include "states/MenuState.h"
+#include "core/AssetManager.h"
+#include "core/GameSettings.h"
 #include <algorithm>
 
 namespace core {

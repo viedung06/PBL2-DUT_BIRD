@@ -1,8 +1,8 @@
 #ifndef GAME_OVER_STATE_HPP
 #define GAME_OVER_STATE_HPP
 
-#include "states/GameState.hpp"
-#include "ui/Button.hpp"
+#include "states/GameState.h"
+#include "ui/Button.h"
 #include <SFML/Graphics.hpp>
 #include <optional>
 #include <string>

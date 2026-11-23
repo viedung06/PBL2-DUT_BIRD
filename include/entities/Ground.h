@@ -3,7 +3,7 @@
 
 #include <SFML/Graphics.hpp>
 #include <optional>
-#include "core/GameConfig.hpp"
+#include "core/GameConfig.h"
 
 namespace entities {
 
@@ -24,15 +24,13 @@ public:
     float getOffsetY() const;
 
     void setPaused(bool paused);
-    bool isPaused() const;
 
     void render(sf::RenderTarget& target);
-    void draw(sf::RenderTarget& target, sf::RenderStates states = sf::RenderStates::Default);
 
 private:
     void initFallbackShapes();
 
-private:
+
     float m_offsetX{0.0f};
     float m_width{static_cast<float>(GameConfig::WINDOW_WIDTH)};
     float m_height{GameConfig::GROUND_HEIGHT};

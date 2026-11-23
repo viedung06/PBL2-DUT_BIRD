@@ -16,7 +16,7 @@ struct TransformComponent {
         : position(pos), rotation(rot), scale(scl) {}
 };
 
-} // namespace components
+} 
 
-#endif // TRANSFORM_COMPONENT_HPP
+#endif
 

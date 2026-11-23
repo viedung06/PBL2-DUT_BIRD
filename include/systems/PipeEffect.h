@@ -15,20 +15,7 @@ class PipeEffect {
 public:
     virtual ~PipeEffect() = default;
     virtual void update(float dt, entities::Pipe& pipe) = 0;
-    virtual void render(sf::RenderTarget& target, const entities::Pipe& pipe) { (void)target; (void)pipe; }
-};
-
-class OscillatingPipeEffect : public PipeEffect {
-public:
-    explicit OscillatingPipeEffect(float amplitude = 20.0f, float frequency = 2.0f);
-    void update(float dt, entities::Pipe& pipe) override;
-
-private:
-    float m_amplitude;
-    float m_frequency;
-    float m_time{0.0f};
-    float m_baseGapY{0.0f};
-    bool m_initialized{false};
+    virtual void render(sf::RenderTarget& target, const entities::Pipe& pipe);
 };
 
 class PipeEffectStack {
@@ -41,7 +28,7 @@ public:
     void render(sf::RenderTarget& target, const entities::Pipe& pipe);
     void clear();
 
-    bool empty() const { return m_effects.empty(); }
+    bool empty() const;
 
 private:
     std::vector<std::unique_ptr<PipeEffect>> m_effects;

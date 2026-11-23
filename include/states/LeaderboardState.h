@@ -1,8 +1,8 @@
 #ifndef LEADERBOARD_STATE_HPP
 #define LEADERBOARD_STATE_HPP
 
-#include "states/GameState.hpp"
-#include "ui/Button.hpp"
+#include "states/GameState.h"
+#include "ui/Button.h"
 #include <SFML/Graphics.hpp>
 #include <vector>
 #include <string>
@@ -28,7 +28,7 @@ private:
     void refreshScores();
     void selectTab(size_t index);
 
-private:
+
     StateMachine& m_stateMachine;
     int m_highScore{0};
 

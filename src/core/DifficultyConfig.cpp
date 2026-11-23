@@ -1,4 +1,4 @@
-#include "core/DifficultyConfig.hpp"
+#include "core/DifficultyConfig.h"
 #include <fstream>
 #include <iostream>
 #include <sstream>
@@ -134,6 +134,14 @@ void DifficultyManager::cycleDifficulty() {
         }
     }
     m_currentDifficultyId = m_presets[0].id;
+}
+
+const std::string& DifficultyManager::getCurrentDifficultyId() const {
+    return m_currentDifficultyId;
+}
+
+const std::vector<DifficultyPreset>& DifficultyManager::getAllPresets() const {
+    return m_presets;
 }
 
 } // namespace core

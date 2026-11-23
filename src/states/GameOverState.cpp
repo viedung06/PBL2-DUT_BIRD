@@ -1,12 +1,13 @@
-#include "states/GameOverState.hpp"
-#include "states/PlayState.hpp"
-#include "states/MenuState.hpp"
-#include "states/LeaderboardState.hpp"
-#include "states/StateMachine.hpp"
-#include "core/GameConfig.hpp"
-#include "core/GameSettings.hpp"
-#include "core/AssetManager.hpp"
-#include "core/DifficultyConfig.hpp"
+#include "states/GameOverState.h"
+#include "states/PlayState.h"
+#include "states/MenuState.h"
+#include "states/LeaderboardState.h"
+#include "states/StateMachine.h"
+#include "core/GameConfig.h"
+#include "core/GameSettings.h"
+#include "core/AssetManager.h"
+#include "core/DifficultyConfig.h"
+#include "ui/UiHelpers.h"
 #include <cmath>
 
 namespace states {
@@ -191,12 +192,7 @@ void GameOverState::enter() {
     });
 
     // Cache sprites
-    const std::string& bgTheme = core::GameSettings::getInstance().backgroundTheme;
-    const sf::Texture& bgTex = core::AssetManager::getInstance().getTexture(bgTheme);
-    m_bgSprite.emplace(bgTex);
-    auto texSize = bgTex.getSize();
-    float bgScale = static_cast<float>(GameConfig::WINDOW_HEIGHT) / static_cast<float>(texSize.y);
-    m_bgSprite->setScale({bgScale, bgScale});
+    m_bgSprite.emplace(ui::makeBackgroundSprite(core::GameSettings::getInstance().backgroundTheme, static_cast<float>(GameConfig::WINDOW_HEIGHT)));
 
     const sf::Texture& panelTex = core::AssetManager::getInstance().getTexture("ui.board_panel");
     m_panelSprite.emplace(panelTex);

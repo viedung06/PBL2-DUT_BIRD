@@ -1,4 +1,4 @@
-#include "entities/MovingPipe.hpp"
+#include "entities/MovingPipe.h"
 #include <cmath>
 #include <algorithm>
 
@@ -27,5 +27,11 @@ void MovingPipe::update(float dt, float speed) {
     // 3. Cập nhật PipeEffectStack nếu có hiệu ứng bổ trợ
     getEffectStack().update(dt, *this);
 }
+
+float MovingPipe::getAmplitude() const noexcept { return m_amplitude; }
+void MovingPipe::setAmplitude(float amplitude) noexcept { m_amplitude = amplitude; }
+
+float MovingPipe::getFrequency() const noexcept { return m_frequency; }
+void MovingPipe::setFrequency(float frequency) noexcept { m_frequency = frequency; }
 
 } // namespace entities

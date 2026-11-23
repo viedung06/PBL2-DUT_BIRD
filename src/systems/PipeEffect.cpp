@@ -1,21 +1,11 @@
-#include "systems/PipeEffect.hpp"
-#include "entities/Pipe.hpp"
-#include <cmath>
+#include "systems/PipeEffect.h"
+#include "entities/Pipe.h"
 
 namespace systems {
 
-OscillatingPipeEffect::OscillatingPipeEffect(float amplitude, float frequency)
-    : m_amplitude(amplitude), m_frequency(frequency) {}
-
-void OscillatingPipeEffect::update(float dt, entities::Pipe& pipe) {
-    if (!m_initialized) {
-        m_baseGapY = pipe.getGapY();
-        m_initialized = true;
-    }
-
-    m_time += dt;
-    float offset = std::sin(m_time * m_frequency * 3.14159265f * 2.0f) * m_amplitude;
-    pipe.setGapY(m_baseGapY + offset);
+void PipeEffect::render(sf::RenderTarget& target, const entities::Pipe& pipe) {
+    (void)target;
+    (void)pipe;
 }
 
 void PipeEffectStack::addEffect(std::unique_ptr<PipeEffect> effect) {
@@ -42,6 +32,10 @@ void PipeEffectStack::render(sf::RenderTarget& target, const entities::Pipe& pip
 
 void PipeEffectStack::clear() {
     m_effects.clear();
+}
+
+bool PipeEffectStack::empty() const {
+    return m_effects.empty();
 }
 
 } // namespace systems

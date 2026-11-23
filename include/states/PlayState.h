@@ -1,13 +1,13 @@
 #ifndef PLAY_STATE_HPP
 #define PLAY_STATE_HPP
 
-#include "states/GameState.hpp"
-#include "entities/Bird.hpp"
-#include "entities/Ground.hpp"
-#include "systems/PipeSpawn.hpp"
-#include "systems/PowerUp.hpp"
-#include "systems/ScoreSystem.hpp"
-#include "ui/Button.hpp"
+#include "states/GameState.h"
+#include "entities/Bird.h"
+#include "entities/Ground.h"
+#include "systems/PipeSpawn.h"
+#include "systems/PowerUp.h"
+#include "systems/ScoreSystem.h"
+#include "ui/Button.h"
 #include <SFML/Graphics.hpp>
 #include <optional>
 
@@ -39,7 +39,6 @@ private:
     systems::PowerUpSystem m_powerUpSystem;
     systems::ScoreSystem m_scoreSystem;
 
-    bool m_isGameOver{false};
     float m_flashAlpha{0.0f};
     float m_deathDelayTimer{0.0f};
     bool m_hasPlayedHitSound{false};

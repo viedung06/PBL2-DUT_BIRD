@@ -1,5 +1,5 @@
-#include "entities/Pipe.hpp"
-#include "core/AssetManager.hpp"
+#include "entities/Pipe.h"
+#include "core/AssetManager.h"
 #include <algorithm>
 
 namespace entities {
@@ -158,8 +158,12 @@ void Pipe::render(sf::RenderTarget& target) {
     m_effectStack.render(target, *this);
 }
 
-void Pipe::draw(sf::RenderTarget& target, sf::RenderStates /*states*/) {
-    render(target);
+systems::PipeEffectStack& Pipe::getEffectStack() {
+    return m_effectStack;
+}
+
+const systems::PipeEffectStack& Pipe::getEffectStack() const {
+    return m_effectStack;
 }
 
 } // namespace entities

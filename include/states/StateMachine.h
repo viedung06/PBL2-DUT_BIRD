@@ -3,7 +3,7 @@
 
 #include <memory>
 #include <vector>
-#include "states/GameState.hpp"
+#include "states/GameState.h"
 
 namespace states {
 

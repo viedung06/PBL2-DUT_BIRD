@@ -1,8 +1,8 @@
 #ifndef MENU_STATE_HPP
 #define MENU_STATE_HPP
 
-#include "states/GameState.hpp"
-#include "ui/Button.hpp"
+#include "states/GameState.h"
+#include "ui/Button.h"
 #include <SFML/Graphics.hpp>
 #include <optional>
 
@@ -27,7 +27,7 @@ private:
     void updateAudioButtonLabel();
     void updateBackgroundSprite();
 
-private:
+
     StateMachine& m_stateMachine;
     int m_highScore{0};
     float m_birdBobTimer{0.0f};

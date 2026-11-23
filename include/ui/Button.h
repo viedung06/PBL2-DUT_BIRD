@@ -21,14 +21,13 @@ public:
     bool handleEvent(const sf::Event& event, const sf::Vector2f& mousePos);
     void render(sf::RenderTarget& target) const;
 
-    bool isHovered() const { return m_isHovered; }
-    void setCallback(std::function<void()> callback) { m_onClick = callback; }
+    bool isHovered() const;
+    void setCallback(std::function<void()> callback);
 
 private:
     void updateVisuals();
     void centerText();
 
-private:
     sf::RectangleShape m_shape;
     std::optional<sf::Text> m_text;
     bool m_isHovered{false};

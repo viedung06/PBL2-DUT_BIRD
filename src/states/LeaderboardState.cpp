@@ -1,10 +1,11 @@
-#include "states/LeaderboardState.hpp"
-#include "states/MenuState.hpp"
-#include "states/StateMachine.hpp"
-#include "core/GameConfig.hpp"
-#include "core/GameSettings.hpp"
-#include "core/AssetManager.hpp"
-#include "systems/ScoreSystem.hpp"
+#include "states/LeaderboardState.h"
+#include "states/MenuState.h"
+#include "states/StateMachine.h"
+#include "core/GameConfig.h"
+#include "core/GameSettings.h"
+#include "core/AssetManager.h"
+#include "systems/ScoreSystem.h"
+#include "ui/UiHelpers.h"
 
 namespace states {
 
@@ -49,12 +50,7 @@ void LeaderboardState::enter() {
     });
 
     // Cache sprites
-    const std::string& bgTheme = core::GameSettings::getInstance().backgroundTheme;
-    const sf::Texture& bgTex = core::AssetManager::getInstance().getTexture(bgTheme);
-    m_bgSprite.emplace(bgTex);
-    auto texSize = bgTex.getSize();
-    float bgScale = static_cast<float>(GameConfig::WINDOW_HEIGHT) / static_cast<float>(texSize.y);
-    m_bgSprite->setScale({bgScale, bgScale});
+    m_bgSprite.emplace(ui::makeBackgroundSprite(core::GameSettings::getInstance().backgroundTheme, static_cast<float>(GameConfig::WINDOW_HEIGHT)));
 
     const sf::Texture& panelTex = core::AssetManager::getInstance().getTexture("ui.board_panel");
     m_panelSprite.emplace(panelTex);

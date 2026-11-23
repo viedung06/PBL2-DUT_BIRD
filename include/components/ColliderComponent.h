@@ -1,0 +1,21 @@
+#ifndef COLLIDER_COMPONENT_H
+#define COLLIDER_COMPONENT_H
+
+#include <SFML/Graphics/Rect.hpp>
+#include <SFML/System/Vector2.hpp>
+
+namespace components {
+
+struct ColliderComponent {
+    sf::Vector2f offset{0.0f, 0.0f};
+    sf::Vector2f size{0.0f, 0.0f};
+
+    ColliderComponent() = default;
+    ColliderComponent(const sf::Vector2f& sz, const sf::Vector2f& off = {0.0f, 0.0f});
+
+    sf::FloatRect getAABB(const sf::Vector2f& position, const sf::Vector2f& scale = {1.0f, 1.0f}) const;
+};
+
+} 
+
+#endif 

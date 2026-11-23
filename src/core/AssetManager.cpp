@@ -1,4 +1,4 @@
-#include "core/AssetManager.hpp"
+#include "core/AssetManager.h"
 #include <fstream>
 #include <iostream>
 #include <sstream>
@@ -118,10 +118,6 @@ void AssetManager::registerSoundPath(const std::string& key, const std::string& 
     m_soundPaths[key] = filePath;
 }
 
-void AssetManager::setAlias(const std::string& aliasKey, const std::string& targetKey) {
-    m_aliases[aliasKey] = targetKey;
-}
-
 std::string AssetManager::resolveKey(const std::string& key) const {
     auto it = m_aliases.find(key);
     if (it != m_aliases.end()) {
@@ -174,17 +170,6 @@ const sf::Font& AssetManager::getFont(const std::string& key) {
 
     auto inserted = m_fonts.emplace(key, std::move(font));
     return inserted.first->second;
-}
-
-bool AssetManager::hasTexture(const std::string& key) const {
-    std::string resolved = resolveKey(key);
-    return (m_textures.find(resolved) != m_textures.end()) ||
-           (m_texturePaths.find(resolved) != m_texturePaths.end());
-}
-
-bool AssetManager::hasFont(const std::string& key) const {
-    return (m_fonts.find(key) != m_fonts.end()) ||
-           (m_fontPaths.find(key) != m_fontPaths.end());
 }
 
 // ================== AUDIO IMPLEMENTATION ==================
@@ -259,14 +244,6 @@ void AssetManager::playSound(const std::string& key) {
     targetChannel->sound->play();
 }
 
-void AssetManager::stopSound(const std::string& key) {
-    for (auto& ch : m_audioChannels) {
-        if (ch.sound && ch.currentKey == key && ch.sound->getStatus() == sf::Sound::Status::Playing) {
-            ch.sound->stop();
-        }
-    }
-}
-
 void AssetManager::stopAllSounds() {
     for (auto& ch : m_audioChannels) {
         if (ch.sound) {
@@ -300,6 +277,18 @@ void AssetManager::clear() {
     m_fonts.clear();
     m_soundBuffers.clear();
     m_audioChannels.clear();
+}
+
+float AssetManager::getMasterVolume() const {
+    return m_masterVolume;
+}
+
+float AssetManager::getSfxVolume() const {
+    return m_sfxVolume;
+}
+
+bool AssetManager::isMuted() const {
+    return m_isMuted;
 }
 
 } // namespace core

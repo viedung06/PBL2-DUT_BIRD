@@ -1,8 +1,8 @@
 #ifndef PAUSE_STATE_HPP
 #define PAUSE_STATE_HPP
 
-#include "states/GameState.hpp"
-#include "ui/Button.hpp"
+#include "states/GameState.h"
+#include "ui/Button.h"
 #include <SFML/Graphics.hpp>
 #include <optional>
 
@@ -25,7 +25,7 @@ public:
 private:
     void updateAudioButtonLabel();
 
-private:
+
     StateMachine& m_stateMachine;
 
     sf::RectangleShape m_overlay;

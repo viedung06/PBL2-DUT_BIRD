@@ -1,12 +1,13 @@
-#include "states/PlayState.hpp"
-#include "states/PauseState.hpp"
-#include "states/GameOverState.hpp"
-#include "states/StateMachine.hpp"
-#include "systems/collisionmanage.hpp"
-#include "core/GameConfig.hpp"
-#include "core/GameSettings.hpp"
-#include "core/AssetManager.hpp"
-#include "core/DifficultyConfig.hpp"
+#include "states/PlayState.h"
+#include "states/PauseState.h"
+#include "states/GameOverState.h"
+#include "states/StateMachine.h"
+#include "systems/collisionmanage.h"
+#include "core/GameConfig.h"
+#include "core/GameSettings.h"
+#include "core/AssetManager.h"
+#include "core/DifficultyConfig.h"
+#include "ui/UiHelpers.h"
 #include <cmath>
 #include <algorithm>
 
@@ -33,12 +34,7 @@ void PlayState::enter() {
     m_scoreText->setPosition({static_cast<float>(GameConfig::WINDOW_WIDTH) / 2.0f, 35.0f});
 
     // Background sprite cache
-    const std::string& bgTheme = core::GameSettings::getInstance().backgroundTheme;
-    const sf::Texture& bgTex = core::AssetManager::getInstance().getTexture(bgTheme);
-    m_bgSprite.emplace(bgTex);
-    auto texSize = bgTex.getSize();
-    float bgScale = GameConfig::GROUND_Y / static_cast<float>(texSize.y);
-    m_bgSprite->setScale({bgScale, bgScale});
+    m_bgSprite.emplace(ui::makeBackgroundSprite(core::GameSettings::getInstance().backgroundTheme, GameConfig::GROUND_Y));
 
     // Flash shape cache
     m_flashShape.emplace(sf::Vector2f(static_cast<float>(GameConfig::WINDOW_WIDTH), static_cast<float>(GameConfig::WINDOW_HEIGHT)));
@@ -60,6 +56,14 @@ void PlayState::enter() {
         }
     });
 
+    m_pipeSpawner.setOnPipeSpawned([this](const entities::Pipe& pipe) {
+        const auto& preset = core::DifficultyManager::getInstance().getCurrentPreset();
+        if (static_cast<float>(std::rand()) / static_cast<float>(RAND_MAX) < preset.rateGift) {
+            float giftX = pipe.getX() + (pipe.getWidth() / 2.0f) - 16.0f;
+            m_powerUpSystem.spawnGiftBox(giftX, pipe.getGapY() - 16.0f);
+        }
+    });
+
     resetGame();
 }
 
@@ -72,7 +76,6 @@ void PlayState::resetGame() {
     m_pipeSpawner.reset();
     m_powerUpSystem.reset();
     m_scoreSystem.resetCurrentScore();
-    m_isGameOver = false;
     m_bgOffset = 0.0f;
     m_flashAlpha = 0.0f;
     m_deathDelayTimer = 0.0f;
@@ -166,10 +169,10 @@ void PlayState::update(float dt) {
 
     m_ground.update(dt, currentSpeed);       
     m_pipeSpawner.update(dt, currentSpeed);
-    m_powerUpSystem.update(dt, m_bird, m_pipeSpawner.getPipes());
+    m_powerUpSystem.update(dt, m_bird);
 
-    // Tích hợp kiểm tra va chạm Item/Hộp quà thông qua CollisionManager
-    if (systems::CollisionManager::checkItemCollisions(m_bird, m_powerUpSystem, m_scoreSystem)) {
+    // Tích hợp kiểm tra va chạm Item/Hộp quà thông qua PowerUpSystem
+    if (m_powerUpSystem.collect(m_bird, m_scoreSystem)) {
         if (m_scoreText.has_value()) {
             m_scoreText->setString(std::to_string(m_scoreSystem.getCurrentScore()));
             auto sb = m_scoreText->getLocalBounds();
@@ -191,14 +194,13 @@ void PlayState::update(float dt) {
     }
 
     // Kiểm tra va chạm ống & đất
-    bool isHitDead = systems::CollisionManager::checkCollisions(
+    bool isHitDead = systems::collision::checkCollisions(
         m_bird,
         m_pipeSpawner.getPipes(),
         m_ground
     );
 
     if (isHitDead || m_bird.isDying() || m_bird.isDead()) {
-        m_isGameOver = true;
         m_ground.setPaused(true);
         m_pipeSpawner.setPaused(true);
 

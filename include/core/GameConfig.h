@@ -8,7 +8,7 @@ namespace GameConfig {
     inline constexpr unsigned int WINDOW_HEIGHT = 640;
     inline constexpr std::string_view WINDOW_TITLE = "DUT BIRD";
     inline constexpr unsigned int FPS = 60;
-    inline constexpr unsigned int VSYNC_ENABLED = false;
+    inline constexpr bool VSYNC_ENABLED = false;
 
     // Physics settings
     inline constexpr float GRAVITY = 980.0f;
@@ -41,9 +41,8 @@ namespace GameConfig {
     inline constexpr float HITBOX_PIPE_INSET_X = 4.0f;   // Co lùi mép hai bên thành ống
     inline constexpr float HITBOX_PIPE_INSET_Y = 4.0f;   // Co lùi mép miệng ống
     inline constexpr float HITBOX_GROUND_INSET_Y = 4.0f; // Co lùi mặt trên của cỏ
-    inline constexpr bool DEBUG_HITBOXES_DEFAULT = false;
     // PowerUp & Items
-    inline constexpr float Rate_spawn_giftbox = 0.12f; 
+    inline constexpr float POWERUP_DURATION = 10.0f;
     inline constexpr float SCALE_ENLARGE = 1.2f;
     inline constexpr float SCALE_SPEED = 2.0f;
 

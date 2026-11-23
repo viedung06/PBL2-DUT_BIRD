@@ -1,5 +1,5 @@
-#include "entities/Ground.hpp"
-#include "core/AssetManager.hpp"
+#include "entities/Ground.h"
+#include "core/AssetManager.h"
 #include <cmath>
 
 namespace entities {
@@ -66,10 +66,6 @@ void Ground::setPaused(bool paused) {
     m_isPaused = paused;
 }
 
-bool Ground::isPaused() const {
-    return m_isPaused;
-}
-
 void Ground::render(sf::RenderTarget& target) {
     if (m_sprite.has_value()) {
         const float tileWidth = 48.0f;
@@ -84,10 +80,6 @@ void Ground::render(sf::RenderTarget& target) {
         target.draw(m_grassStripe);
         target.draw(m_dirtShape);
     }
-}
-
-void Ground::draw(sf::RenderTarget& target, sf::RenderStates /*states*/) {
-    render(target);
 }
 
 } // namespace entities

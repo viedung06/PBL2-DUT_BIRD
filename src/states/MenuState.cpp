@@ -1,11 +1,11 @@
-#include "states/MenuState.hpp"
-#include "states/PlayState.hpp"
-#include "states/LeaderboardState.hpp"
-#include "states/StateMachine.hpp"
-#include "core/GameConfig.hpp"
-#include "core/AssetManager.hpp"
-#include "core/DifficultyConfig.hpp"
-#include "core/GameSettings.hpp"
+#include "states/MenuState.h"
+#include "states/PlayState.h"
+#include "states/LeaderboardState.h"
+#include "states/StateMachine.h"
+#include "core/GameConfig.h"
+#include "core/AssetManager.h"
+#include "core/DifficultyConfig.h"
+#include "core/GameSettings.h"
 #include <cmath>
 
 namespace states {
@@ -44,9 +44,7 @@ void MenuState::enter() {
     // Nút Bật/Tắt âm thanh (Góc trên bên phải)
     m_audioButton = ui::Button(font, "SOUND: ON", {static_cast<float>(GameConfig::WINDOW_WIDTH) - 68.0f, 26.0f}, {115.0f, 32.0f}, 14);
     m_audioButton.setCallback([this]() {
-        core::AssetManager::getInstance().toggleMute();
-        core::GameSettings::getInstance().muted = core::AssetManager::getInstance().isMuted();
-        core::GameSettings::getInstance().save();
+        core::GameSettings::getInstance().toggleMuteAndSave();
         updateAudioButtonLabel();
         if (!core::AssetManager::getInstance().isMuted()) {
             core::AssetManager::getInstance().playSound("click");
@@ -197,9 +195,7 @@ void MenuState::handleInput(const sf::Event& event) {
             refreshTexts();
         } else if (keyPressed->code == sf::Keyboard::Key::M) {
             // Phím M: Tắt / Bật âm thanh
-            core::AssetManager::getInstance().toggleMute();
-            core::GameSettings::getInstance().muted = core::AssetManager::getInstance().isMuted();
-            core::GameSettings::getInstance().save();
+            core::GameSettings::getInstance().toggleMuteAndSave();
             updateAudioButtonLabel();
             if (!core::AssetManager::getInstance().isMuted()) {
                 core::AssetManager::getInstance().playSound("click");

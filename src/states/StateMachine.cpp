@@ -1,4 +1,4 @@
-#include "states/StateMachine.hpp"
+#include "states/StateMachine.h"
 
 namespace states {
 

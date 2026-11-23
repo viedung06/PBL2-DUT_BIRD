@@ -1,6 +1,6 @@
-#include "systems/PipeSpawn.hpp"
-#include "entities/MovingPipe.hpp"
-#include "core/DifficultyConfig.hpp"
+#include "systems/PipeSpawn.h"
+#include "entities/MovingPipe.h"
+#include "core/DifficultyConfig.h"
 #include <random>
 
 namespace systems {
@@ -76,11 +76,15 @@ void PipeSpawnerSystem::spawnPipe() {
         newPipe = std::make_unique<entities::Pipe>(startX, gapY, preset.gapSize, GameConfig::PIPE_WIDTH);
     }
 
-    if (m_topTexture != nullptr && m_bottomTexture != nullptr) {
-        newPipe->setTexture(*m_topTexture, *m_bottomTexture);
+    if (m_onPipeSpawned) {
+        m_onPipeSpawned(*newPipe);
     }
 
     m_pipesQueue.push(std::move(newPipe));
+}
+
+void PipeSpawnerSystem::setOnPipeSpawned(std::function<void(const entities::Pipe&)> callback) {
+    m_onPipeSpawned = std::move(callback);
 }
 
 void PipeSpawnerSystem::draw(sf::RenderTarget& target, sf::RenderStates /*states*/) {
@@ -106,28 +110,10 @@ void PipeSpawnerSystem::setPaused(bool paused) {
     m_isPaused = paused;
 }
 
-bool PipeSpawnerSystem::isPaused() const {
-    return m_isPaused;
-}
-
 void PipeSpawnerSystem::reset() {
     m_pipesQueue.clear();
     m_spawnTimer = 0.0f;
     m_isPaused = false;
-}
-
-void PipeSpawnerSystem::setTextures(const sf::Texture* topTex, const sf::Texture* bottomTex) {
-    m_topTexture = topTex;
-    m_bottomTexture = bottomTex;
-    m_pipesQueue.forEach([this](std::unique_ptr<entities::Pipe>& pipe) {
-        if (pipe && m_topTexture != nullptr && m_bottomTexture != nullptr) {
-            pipe->setTexture(*m_topTexture, *m_bottomTexture);
-        }
-    });
-}
-
-size_t PipeSpawnerSystem::getPipeCount() const {
-    return m_pipesQueue.size();
 }
 
 const datastructures::my_queue<std::unique_ptr<entities::Pipe>>& PipeSpawnerSystem::getPipes() const {

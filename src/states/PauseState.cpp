@@ -1,10 +1,10 @@
-#include "states/PauseState.hpp"
-#include "states/MenuState.hpp"
-#include "states/LeaderboardState.hpp"
-#include "states/StateMachine.hpp"
-#include "core/GameConfig.hpp"
-#include "core/AssetManager.hpp"
-#include "core/GameSettings.hpp"
+#include "states/PauseState.h"
+#include "states/MenuState.h"
+#include "states/LeaderboardState.h"
+#include "states/StateMachine.h"
+#include "core/GameConfig.h"
+#include "core/AssetManager.h"
+#include "core/GameSettings.h"
 
 namespace states {
 
@@ -41,9 +41,7 @@ void PauseState::enter() {
     // Nút Bật / Tắt âm thanh
     m_audioButton = ui::Button(font, "SOUND: ON", {static_cast<float>(GameConfig::WINDOW_WIDTH) / 2.0f, 300.0f}, {210.0f, 46.0f}, 19);
     m_audioButton.setCallback([this]() {
-        core::AssetManager::getInstance().toggleMute();
-        core::GameSettings::getInstance().muted = core::AssetManager::getInstance().isMuted();
-        core::GameSettings::getInstance().save();
+        core::GameSettings::getInstance().toggleMuteAndSave();
         updateAudioButtonLabel();
         if (!core::AssetManager::getInstance().isMuted()) {
             core::AssetManager::getInstance().playSound("click");

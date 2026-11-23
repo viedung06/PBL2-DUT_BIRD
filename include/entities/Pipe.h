@@ -3,8 +3,8 @@
 
 #include <SFML/Graphics.hpp>
 #include <optional>
-#include "core/GameConfig.hpp"
-#include "systems/PipeEffect.hpp"
+#include "core/GameConfig.h"
+#include "systems/PipeEffect.h"
 
 namespace entities {
 
@@ -19,8 +19,6 @@ public:
          float gapSize = GameConfig::PIPE_GAP, 
          float width = GameConfig::PIPE_WIDTH);
     virtual ~Pipe() = default;
-
-    bool hasSpawnedGift{false};
 
     void setTexture(const sf::Texture& topTexture, const sf::Texture& bottomTexture);
     virtual void update(float dt, float speed = GameConfig::PIPE_SPEED);
@@ -47,17 +45,15 @@ public:
     float getSpeed() const;
     void setSpeed(float speed);
 
-    systems::PipeEffectStack& getEffectStack() { return m_effectStack; }
-    const systems::PipeEffectStack& getEffectStack() const { return m_effectStack; }
+    systems::PipeEffectStack& getEffectStack();
+    const systems::PipeEffectStack& getEffectStack() const;
 
     void render(sf::RenderTarget& target);
-    void draw(sf::RenderTarget& target, sf::RenderStates states = sf::RenderStates::Default);
 
 private:
     void initFallbackShapes();
     void updateVisuals();
 
-private:
     float m_x{0.0f};
     float m_gapY{0.0f};
     float m_gapSize{GameConfig::PIPE_GAP};
