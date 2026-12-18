@@ -36,5 +36,5 @@ class GameSettings {
 
 } // namespace core
 
-#endif // GAME_SETTINGS_HPP
+#endif 
 

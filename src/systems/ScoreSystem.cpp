@@ -5,6 +5,7 @@
 
 namespace systems {
 
+// tạo đường dẫn tệp lưu điểm cao theo mã độ khó
 std::string ScoreSystem::getFilePathForDifficulty(const std::string& diffId) {
     return "assets/highscores_" + diffId + ".txt";
 }
@@ -15,6 +16,7 @@ ScoreSystem::ScoreSystem(const std::string& difficultyId)
     loadScores();
 }
 
+// chuyển độ khó đang theo dõi và nạp lại bảng điểm tương ứng
 void ScoreSystem::setDifficulty(const std::string& difficultyId) {
     m_difficultyId = difficultyId;
     m_filePath = getFilePathForDifficulty(difficultyId);
@@ -22,16 +24,19 @@ void ScoreSystem::setDifficulty(const std::string& difficultyId) {
     loadScores();
 }
 
+// cộng thêm điểm vào điểm số hiện tại của ván chơi
 void ScoreSystem::addScore(int points) {
     if (points > 0) {
         m_currentScore += points;
     }
 }
 
+// lấy điểm số hiện tại của ván chơi
 int ScoreSystem::getCurrentScore() const noexcept {
     return m_currentScore;
 }
 
+// lấy điểm cao nhất giữa kỷ lục cũ và điểm hiện tại
 int ScoreSystem::getHighScore() const noexcept {
     if (!m_topScores.empty()) {
         return std::max(m_topScores.front(), m_currentScore);
@@ -39,10 +44,12 @@ int ScoreSystem::getHighScore() const noexcept {
     return m_currentScore;
 }
 
+// đặt lại điểm số ván hiện tại về không
 void ScoreSystem::resetCurrentScore() noexcept {
     m_currentScore = 0;
 }
 
+// ghi nhận điểm ván hiện tại vào danh sách mười điểm cao nhất rồi lưu tệp
 void ScoreSystem::submitCurrentScore() {
     if (m_currentScore <= 0) return;
 
@@ -57,10 +64,12 @@ void ScoreSystem::submitCurrentScore() {
     saveScores();
 }
 
+// đọc danh sách điểm cao từ tệp của độ khó hiện tại
 void ScoreSystem::loadScores() {
     m_topScores = getTop10ForDifficulty(m_difficultyId);
 }
 
+// ghi danh sách mười điểm cao nhất xuống tệp
 void ScoreSystem::saveScores() const {
     std::ofstream outFile(m_filePath, std::ios::trunc);
     if (outFile.is_open()) {
@@ -72,6 +81,7 @@ void ScoreSystem::saveScores() const {
     }
 }
 
+// đọc và sắp xếp giảm dần mười điểm cao nhất của một độ khó
 std::vector<int> ScoreSystem::getTop10ForDifficulty(const std::string& difficultyId) {
     std::string path = getFilePathForDifficulty(difficultyId);
     std::vector<int> list;
@@ -90,10 +100,12 @@ std::vector<int> ScoreSystem::getTop10ForDifficulty(const std::string& difficult
     return list;
 }
 
+// lấy mã độ khó đang theo dõi
 const std::string& ScoreSystem::getDifficulty() const noexcept {
     return m_difficultyId;
 }
 
+// lấy danh sách mười điểm cao nhất
 const std::vector<int>& ScoreSystem::getTop10Scores() const {
     return m_topScores;
 }

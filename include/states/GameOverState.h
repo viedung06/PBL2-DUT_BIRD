@@ -34,7 +34,7 @@ public:
 private:
     void initMedalVisuals(const sf::Font& font);
 
-private:
+
     StateMachine& m_stateMachine;
     int m_score{0};
     int m_highScore{0};

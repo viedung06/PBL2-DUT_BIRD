@@ -22,14 +22,17 @@ GiftBox::GiftBox(float x, float y, PowerUpType pType)
       collected(false) {
 }
 
+// cập nhật vị trí hộp quà trôi sang trái theo tốc độ ống
 void GiftBox::update(float dt, float speed) {
     position.x -= speed * dt;
 }
 
+// lấy vùng va chạm hình chữ nhật của hộp quà
 sf::FloatRect GiftBox::getHitbox() const {
     return sf::FloatRect(position, {32.0f, 32.0f});
 }
 
+// nạp ảnh theo skin và vẽ hộp quà lên màn hình
 void GiftBox::draw(sf::RenderTarget& target, const std::string& skinKey) {
     if (!m_sprite.has_value() || m_cachedSkinKey != skinKey) {
         m_cachedSkinKey = skinKey;
@@ -43,6 +46,7 @@ void GiftBox::draw(sf::RenderTarget& target, const std::string& skinKey) {
 
 // =================== PowerUpSystem ===================
 
+// áp dụng hiệu ứng tương ứng của hộp quà lên chim hoặc điểm số
 void PowerUpSystem::applyEffect(PowerUpType type, entities::Bird& bird, ScoreSystem& scoreSystem) {
     switch (type) {
         case PowerUpType::Shield:
@@ -60,6 +64,7 @@ void PowerUpSystem::applyEffect(PowerUpType type, entities::Bird& bird, ScoreSys
     }
 }
 
+// cập nhật di chuyển và xóa các hộp quà đã ăn hoặc ra khỏi màn hình
 void PowerUpSystem::update(float dt, const entities::Bird& bird) {
     const auto& preset = core::DifficultyManager::getInstance().getCurrentPreset();
     float currentSpeed = bird.getModifiedSpeed(preset.pipeSpeed);
@@ -78,6 +83,7 @@ void PowerUpSystem::update(float dt, const entities::Bird& bird) {
     );
 }
 
+// vẽ toàn bộ các hộp quà chưa được thu thập
 void PowerUpSystem::draw(sf::RenderTarget& target) {
     const std::string& skinKey = core::GameSettings::getInstance().giftSkin;
     for (auto& boxPtr : m_giftBoxes) {
@@ -87,6 +93,7 @@ void PowerUpSystem::draw(sf::RenderTarget& target) {
     }
 }
 
+// tạo ngẫu nhiên một hộp quà theo tỉ lệ xác suất định sẵn
 void PowerUpSystem::spawnGiftBox(float x, float y) {
     float randVal = g_dist01(g_rngPower);
 
@@ -102,6 +109,7 @@ void PowerUpSystem::spawnGiftBox(float x, float y) {
     m_giftBoxes.push_back(std::make_unique<GiftBox>(x, y, type));
 }
 
+// kiểm tra và thu thập các hộp quà chạm trúng chim
 bool PowerUpSystem::collect(entities::Bird& bird, ScoreSystem& scoreSystem) {
     if (bird.isDead()) {
         return false;
@@ -122,6 +130,7 @@ bool PowerUpSystem::collect(entities::Bird& bird, ScoreSystem& scoreSystem) {
     return itemCollected;
 }
 
+// xóa sạch danh sách hộp quà đang có
 void PowerUpSystem::reset() {
     m_giftBoxes.clear();
 }

@@ -1,4 +1,0 @@
-// bỏ kế thừa ngu
-// xem lại cấu trúc opp
-// chia file .cpp và .h (trừ template)
-//

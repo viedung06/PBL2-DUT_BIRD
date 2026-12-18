@@ -15,11 +15,13 @@ MenuState::MenuState(StateMachine& stateMachine, int highScore)
       m_highScore(highScore) {
 }
 
+// cập nhật chữ hiển thị trên nút bật tắt âm thanh
 void MenuState::updateAudioButtonLabel() {
     bool isMuted = core::AssetManager::getInstance().isMuted();
     m_audioButton.setLabel(isMuted ? "SOUND: OFF" : "SOUND: ON");
 }
 
+// nạp và phóng tỉ lệ ảnh nền theo chủ đề đang chọn
 void MenuState::updateBackgroundSprite() {
     const std::string& bgTheme = core::GameSettings::getInstance().backgroundTheme;
     const sf::Texture& bgTex = core::AssetManager::getInstance().getTexture(bgTheme);
@@ -29,6 +31,7 @@ void MenuState::updateBackgroundSprite() {
     m_bgSprite->setScale({bgScale, bgScale});
 }
 
+// khởi tạo giao diện, nút bấm và hình ảnh cho màn hình chính
 void MenuState::enter() {
     const sf::Font& font = core::AssetManager::getInstance().getFont("main");
 
@@ -87,9 +90,11 @@ void MenuState::enter() {
     refreshTexts();
 }
 
+// dọn dẹp khi rời màn hình chính
 void MenuState::exit() {
 }
 
+// cập nhật nội dung chữ hiển thị độ khó, gói quà và hình nền
 void MenuState::refreshTexts() {
     const sf::Font& font = core::AssetManager::getInstance().getFont("main");
 
@@ -131,6 +136,7 @@ void MenuState::refreshTexts() {
     m_backgroundText->setPosition({static_cast<float>(GameConfig::WINDOW_WIDTH) / 2.0f, 510.0f});
 }
 
+// xử lý chuột và phím tắt trên màn hình chính
 void MenuState::handleInput(const sf::Event& event) {
     if (const auto* mouseMoved = event.getIf<sf::Event::MouseMoved>()) {
         m_mousePos = {static_cast<float>(mouseMoved->position.x), static_cast<float>(mouseMoved->position.y)};
@@ -207,6 +213,7 @@ void MenuState::handleInput(const sf::Event& event) {
     }
 }
 
+// cập nhật chuyển động chim và trạng thái nút bấm
 void MenuState::update(float dt) {
     m_birdBobTimer += dt * 4.0f;
     m_playButton.update(m_mousePos);
@@ -214,6 +221,7 @@ void MenuState::update(float dt) {
     m_audioButton.update(m_mousePos);
 }
 
+// vẽ nền, chim, tiêu đề và các nút bấm của màn hình chính
 void MenuState::render(sf::RenderTarget& target) {
     target.clear(sf::Color(25, 20, 35));
 

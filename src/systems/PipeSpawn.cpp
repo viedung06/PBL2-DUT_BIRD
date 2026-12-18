@@ -17,6 +17,7 @@ PipeSpawnerSystem::PipeSpawnerSystem(float spawnInterval)
       m_isPaused(false) {
 }
 
+// cập nhật bộ đếm sinh ống, di chuyển ống và xóa ống đã ra khỏi màn hình
 void PipeSpawnerSystem::update(float dt, float speed) {
     if (m_isPaused) {
         return;
@@ -42,6 +43,7 @@ void PipeSpawnerSystem::update(float dt, float speed) {
     }
 }
 
+// tạo mới một cặp ống thường hoặc ống di động rồi đưa vào hàng đợi
 void PipeSpawnerSystem::spawnPipe() {
     const float startX = static_cast<float>(GameConfig::WINDOW_WIDTH) + 20.0f;
 
@@ -83,10 +85,12 @@ void PipeSpawnerSystem::spawnPipe() {
     m_pipesQueue.push(std::move(newPipe));
 }
 
+// gán hàm báo tin mỗi khi sinh ra một cặp ống mới
 void PipeSpawnerSystem::setOnPipeSpawned(std::function<void(const entities::Pipe&)> callback) {
     m_onPipeSpawned = std::move(callback);
 }
 
+// vẽ toàn bộ các cặp ống đang có trong hàng đợi
 void PipeSpawnerSystem::draw(sf::RenderTarget& target, sf::RenderStates /*states*/) {
     m_pipesQueue.forEach([&target](std::unique_ptr<entities::Pipe>& pipe) {
         if (pipe) {
@@ -95,6 +99,7 @@ void PipeSpawnerSystem::draw(sf::RenderTarget& target, sf::RenderStates /*states
     });
 }
 
+// kiểm tra chim đã vượt qua ống nào chưa được tính điểm hay chưa
 bool PipeSpawnerSystem::checkPassedPipe(float birdX) {
     bool passedAny = false;
     m_pipesQueue.forEach([birdX, &passedAny](std::unique_ptr<entities::Pipe>& pipe) {
@@ -106,20 +111,24 @@ bool PipeSpawnerSystem::checkPassedPipe(float birdX) {
     return passedAny;
 }
 
+// tạm dừng hoặc tiếp tục sinh và di chuyển ống
 void PipeSpawnerSystem::setPaused(bool paused) {
     m_isPaused = paused;
 }
 
+// xóa toàn bộ ống và đặt lại bộ đếm thời gian
 void PipeSpawnerSystem::reset() {
     m_pipesQueue.clear();
     m_spawnTimer = 0.0f;
     m_isPaused = false;
 }
 
+// lấy hàng đợi ống ở chế độ chỉ đọc
 const datastructures::my_queue<std::unique_ptr<entities::Pipe>>& PipeSpawnerSystem::getPipes() const {
     return m_pipesQueue;
 }
 
+// lấy hàng đợi ống để chỉnh sửa
 datastructures::my_queue<std::unique_ptr<entities::Pipe>>& PipeSpawnerSystem::getPipes() {
     return m_pipesQueue;
 }

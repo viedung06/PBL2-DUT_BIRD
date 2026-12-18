@@ -8,6 +8,7 @@ namespace core {
 
 namespace {
 
+// xóa khoảng trắng, dấu ngoặc kép và dấu phẩy thừa ở hai đầu chuỗi
 std::string trim(const std::string& str) {
     size_t first = str.find_first_not_of(" \t\r\n\",");
     if (first == std::string::npos) return "";
@@ -17,6 +18,7 @@ std::string trim(const std::string& str) {
 
 } // anonymous namespace
 
+// trả về thể hiện duy nhất của bộ quản lý độ khó
 DifficultyManager& DifficultyManager::getInstance() {
     static DifficultyManager instance;
     return instance;
@@ -33,6 +35,7 @@ DifficultyManager::DifficultyManager() {
     loadFromFile("assets/data/difficulty.json");
 }
 
+// đọc danh sách cấu hình các mức độ khó từ tệp
 bool DifficultyManager::loadFromFile(const std::string& path) {
     std::ifstream file(path);
     if (!file.is_open()) {
@@ -101,10 +104,11 @@ bool DifficultyManager::loadFromFile(const std::string& path) {
     return true;
 }
 
+// lấy thông số cấu hình của độ khó đang chọn
 const DifficultyPreset& DifficultyManager::getCurrentPreset() const {
     return getPreset(m_currentDifficultyId);
 }
-
+// tìm và lấy thông tin cấu hình độ khó dựa trên ID được truyền vào
 const DifficultyPreset& DifficultyManager::getPreset(const std::string& id) const {
     for (const auto& preset : m_presets) {
         if (preset.id == id) {
@@ -114,6 +118,7 @@ const DifficultyPreset& DifficultyManager::getPreset(const std::string& id) cons
     return m_fallbackPreset;
 }
 
+// chỉnh sửa độ khó theo ID
 void DifficultyManager::setDifficulty(const std::string& id) {
     for (const auto& preset : m_presets) {
         if (preset.id == id) {
@@ -124,6 +129,7 @@ void DifficultyManager::setDifficulty(const std::string& id) {
     std::cerr << "[DifficultyManager WARNING] Unknown difficulty: " << id << std::endl;
 }
 
+// Chuyển độ khó sang mức tiếp theo
 void DifficultyManager::cycleDifficulty() {
     if (m_presets.empty()) return;
     for (size_t i = 0; i < m_presets.size(); ++i) {
@@ -136,10 +142,12 @@ void DifficultyManager::cycleDifficulty() {
     m_currentDifficultyId = m_presets[0].id;
 }
 
+// lấy mã định danh độ khó đang chọn
 const std::string& DifficultyManager::getCurrentDifficultyId() const {
     return m_currentDifficultyId;
 }
 
+// lấy danh sách toàn bộ các mức độ khó hiện có
 const std::vector<DifficultyPreset>& DifficultyManager::getAllPresets() const {
     return m_presets;
 }

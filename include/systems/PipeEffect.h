@@ -23,6 +23,11 @@ public:
     PipeEffectStack() = default;
     ~PipeEffectStack() = default;
 
+    PipeEffectStack(PipeEffectStack&&) = default;
+    PipeEffectStack& operator=(PipeEffectStack&&) = default;
+    PipeEffectStack(const PipeEffectStack&) = delete;
+    PipeEffectStack& operator=(const PipeEffectStack&) = delete;
+
     void addEffect(std::unique_ptr<PipeEffect> effect);
     void update(float dt, entities::Pipe& pipe);
     void render(sf::RenderTarget& target, const entities::Pipe& pipe);

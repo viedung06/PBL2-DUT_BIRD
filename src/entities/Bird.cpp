@@ -26,6 +26,7 @@ Bird::Bird(const sf::Vector2f& startPosition) {
     reset(startPosition);
 }
 
+// gán ảnh cho chim và đặt tâm xoay vào chính giữa ảnh
 void Bird::setTexture(const sf::Texture& texture) {
     m_render.setTexture(texture);
     auto size = texture.getSize();
@@ -33,6 +34,7 @@ void Bird::setTexture(const sf::Texture& texture) {
     updateVisuals();
 }
 
+// nhận phím nhảy hoặc bấm chuột để cho chim bay lên
 void Bird::handleEvent(const sf::Event& event) {
     if (m_isDead || m_isDying) return;
 
@@ -47,6 +49,7 @@ void Bird::handleEvent(const sf::Event& event) {
     }
 }
 
+// đẩy chim bay lên và kích hoạt nhịp đập cánh
 void Bird::jump() {
     if (m_isDead || m_isDying) return;
 
@@ -55,25 +58,32 @@ void Bird::jump() {
     m_animator.triggerFlap(0.22f);
 }
 
+// kiểm tra chim có đang mang khiên bảo vệ hay không
 bool Bird::hasShield() const { return m_shield.active(); }
+// kiểm tra chim có đang trong thời gian miễn nhiễm va chạm hay không
 bool Bird::isInvulnerable() const { return m_invulnerable.active(); }
 
+// bật trạng thái miễn nhiễm va chạm trong khoảng thời gian chỉ định
 void Bird::triggerInvulnerability(float duration) {
     m_invulnerable.start(duration);
 }
 
+// bật hiệu ứng khiên bảo vệ trong khoảng thời gian chỉ định
 void Bird::activateShield(float duration) {
     m_shield.start(duration);
 }
 
+// bật hiệu ứng phóng to thân chim trong khoảng thời gian chỉ định
 void Bird::activateEnlarge(float duration) {
     m_enlarge.start(duration);
 }
 
+// bật hiệu ứng tăng tốc độ cuộn trong khoảng thời gian chỉ định
 void Bird::activateSpeedBoost(float duration) {
     m_speedBoost.start(duration);
 }
 
+// bắt đầu hoạt ảnh chim nảy nhẹ rồi rơi khi va chạm
 void Bird::startDeathAnimation() {
     m_isDying = true;
     m_isDead = false;
@@ -89,6 +99,7 @@ void Bird::startDeathAnimation() {
     m_speedBoost.reset();
 }
 
+// cập nhật chuyển động rơi thẳng đứng của chim sau khi va chạm
 void Bird::updateDeath(float dt) {
     if (!m_isDying) return;
 
@@ -120,6 +131,7 @@ void Bird::updateDeath(float dt) {
     updateVisuals();
 }
 
+// xử lý khi chim bị va chạm và trả về đúng nếu chim chết hẳn
 bool Bird::takeHit() {
     if (m_isDead || m_isDying || m_invulnerable.active()) {
         return false;
@@ -135,6 +147,7 @@ bool Bird::takeHit() {
     return true;
 }
 
+// tính tốc độ cuộn thực tế có xét đến hiệu ứng tăng tốc
 float Bird::getModifiedSpeed(float baseSpeed) const {
     if (m_speedBoost.active()) {
         return baseSpeed * GameConfig::SCALE_SPEED;
@@ -142,6 +155,7 @@ float Bird::getModifiedSpeed(float baseSpeed) const {
     return baseSpeed;
 }
 
+// cập nhật các bộ đếm hiệu ứng, vật lý và hình ảnh của chim
 void Bird::update(float dt) {
     m_invulnerable.tick(dt);
     m_animator.update(dt);
@@ -173,6 +187,7 @@ void Bird::update(float dt) {
     updateVisuals();
 }
 
+// tính vị trí rơi theo trọng lực và giữ chim không vượt mép trên màn hình
 void Bird::updatePhysics(float dt) {
     m_velocityY += GameConfig::GRAVITY * dt;
     if (m_velocityY > GameConfig::BIRD_MAX_FALL_SPEED) {
@@ -189,6 +204,7 @@ void Bird::updatePhysics(float dt) {
     }
 }
 
+// xoay góc đầu chim hướng lên khi bay hoặc chúc xuống khi rơi
 void Bird::updateRotation(float dt) {
     float deg = m_transform.rotation.asDegrees();
     if (m_velocityY > 0.0f) {
@@ -202,6 +218,7 @@ void Bird::updateRotation(float dt) {
     m_transform.rotation = sf::degrees(deg);
 }
 
+// đồng bộ tỉ lệ phóng to và vị trí bóng khiên bảo vệ
 void Bird::updateVisuals() {
     m_transform.scale = {m_scaleEnlarge, m_scaleEnlarge * m_animator.getProceduralScaleY()};
 
@@ -209,6 +226,7 @@ void Bird::updateVisuals() {
     m_shieldBubble.setScale({m_scaleEnlarge, m_scaleEnlarge});
 }
 
+// đưa chim và toàn bộ trạng thái hiệu ứng về ban đầu
 void Bird::reset(const sf::Vector2f& startPosition) {
     m_transform.position = startPosition;
     m_velocityY = 0.0f;
@@ -225,18 +243,23 @@ void Bird::reset(const sf::Vector2f& startPosition) {
     updateVisuals();
 }
 
+// lấy vị trí hiện tại của chim
 sf::Vector2f Bird::getPosition() const { return m_transform.position; }
+// đặt vị trí mới cho chim
 void Bird::setPosition(const sf::Vector2f& pos) {
     m_transform.position = pos;
     updateVisuals();
 }
 
+// lấy góc xoay hiện tại của chim
 sf::Angle Bird::getRotation() const { return m_transform.rotation; }
 
+// lấy vùng va chạm của chim theo vị trí và độ phóng đại
 sf::FloatRect Bird::getHitbox() const {
     return m_collider.getAABB(m_transform.position, {m_scaleEnlarge, m_scaleEnlarge});
 }
 
+// vẽ chim và hiệu ứng khiên bảo vệ lên màn hình
 void Bird::render(sf::RenderTarget& target) {
     if (m_invulnerable.active()) {
         int blinkState = static_cast<int>(m_invulnerable.remaining * 20.0f) % 2;

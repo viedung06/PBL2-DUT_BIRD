@@ -32,6 +32,7 @@ GameOverState::GameOverState(StateMachine& stateMachine, int score, int highScor
     }
 }
 
+// tạo hình ảnh vòng tròn và chữ cái cho huy chương đạt được
 void GameOverState::initMedalVisuals(const sf::Font& font) {
     // Nhãn "MEDAL"
     m_medalLabel.emplace(font, "MEDAL", 16);
@@ -109,6 +110,7 @@ void GameOverState::initMedalVisuals(const sf::Font& font) {
     m_medalNameText->setPosition({medalCenterX, medalCenterY + 36.0f});
 }
 
+// khởi tạo bảng điểm, huy chương và các nút khi kết thúc ván
 void GameOverState::enter() {
     const sf::Font& font = core::AssetManager::getInstance().getFont("main");
 
@@ -200,9 +202,11 @@ void GameOverState::enter() {
     m_panelSprite->setPosition({30.0f, 160.0f});
 }
 
+// dọn dẹp khi rời màn hình kết thúc
 void GameOverState::exit() {
 }
 
+// xử lý bấm nút và phím tắt chơi lại, về menu hoặc xem bảng xếp hạng
 void GameOverState::handleInput(const sf::Event& event) {
     if (const auto* mouseMoved = event.getIf<sf::Event::MouseMoved>()) {
         m_mousePos = {static_cast<float>(mouseMoved->position.x), static_cast<float>(mouseMoved->position.y)};
@@ -226,6 +230,7 @@ void GameOverState::handleInput(const sf::Event& event) {
     }
 }
 
+// cập nhật hiệu ứng nhấp nháy kỷ lục mới và các nút bấm
 void GameOverState::update(float dt) {
     m_newBadgeTimer += dt * 5.0f;
     if (m_newRecordBadge.has_value()) {
@@ -241,6 +246,7 @@ void GameOverState::update(float dt) {
     m_leaderboardButton.update(m_mousePos);
 }
 
+// vẽ bảng kết quả, huy chương và các nút bấm
 void GameOverState::render(sf::RenderTarget& target) {
     target.clear(sf::Color(25, 20, 35));
 

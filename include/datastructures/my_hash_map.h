@@ -90,24 +90,33 @@ public:
     my_hash_map(const my_hash_map&) = delete;
     my_hash_map& operator=(const my_hash_map&) = delete;
 
+    // trả về bộ lặp trỏ tới phần tử đầu tiên trong bảng băm
     iterator begin() { return iterator(this, firstNode()); }
+    // trả về bộ lặp hằng trỏ tới phần tử đầu tiên
     const_iterator begin() const { return const_iterator(this, firstNode()); }
+    // trả về bộ lặp hằng trỏ tới phần tử đầu tiên
     const_iterator cbegin() const { return begin(); }
 
+    // trả về bộ lặp kết thúc bảng băm
     iterator end() { return iterator(this, nullptr); }
+    // trả về bộ lặp hằng kết thúc bảng băm
     const_iterator end() const { return const_iterator(this, nullptr); }
+    // trả về bộ lặp hằng kết thúc bảng băm
     const_iterator cend() const { return end(); }
 
+    // tìm phần tử theo khóa và trả về bộ lặp tương ứng
     iterator find(const Key& key) {
         Node* node = findNode(key);
         return iterator(this, node);
     }
 
+    // tìm phần tử theo khóa ở chế độ chỉ đọc
     const_iterator find(const Key& key) const {
         const Node* node = findNode(key);
         return const_iterator(this, node);
     }
 
+    // chèn cặp khóa và giá trị mới nếu khóa chưa tồn tại
     template <typename K, typename V>
     std::pair<iterator, bool> emplace(K&& key, V&& value) {
         auto existing = find(key);
@@ -127,6 +136,7 @@ public:
         return {iterator(this, node), true};
     }
 
+    // truy cập giá trị theo khóa hoặc tạo mới nếu chưa có
     Value& operator[](const Key& key) {
         auto existing = find(key);
         if (existing != end()) {
@@ -135,6 +145,7 @@ public:
         return emplace(key, Value{}).first->second;
     }
 
+    // xóa toàn bộ các nút và giải phóng bộ nhớ
     void clear() noexcept {
         for (Node*& head : m_buckets) {
             while (head != nullptr) {
@@ -146,10 +157,13 @@ public:
         m_size = 0;
     }
 
+    // trả về số lượng phần tử hiện có trong bảng băm
     std::size_t size() const noexcept { return m_size; }
+    // kiểm tra bảng băm có đang rỗng hay không
     bool empty() const noexcept { return m_size == 0; }
 
 private:
+    // tìm nút đầu tiên khác rỗng trong các ngăn chứa
     Node* firstNode() {
         for (Node* head : m_buckets) {
             if (head != nullptr) {
@@ -194,10 +208,12 @@ private:
         return nullptr;
     }
 
+    // tính chỉ số ngăn chứa từ giá trị băm của khóa
     std::size_t bucketIndex(const Key& key) const {
         return m_hash(key) % m_buckets.size();
     }
 
+    // tìm nút chứa khóa cần tra cứu
     Node* findNode(const Key& key) {
         for (Node* node = m_buckets[bucketIndex(key)]; node != nullptr; node = node->next) {
             if (node->entry.first == key) {
@@ -216,6 +232,7 @@ private:
         return nullptr;
     }
 
+    // mở rộng số ngăn chứa và phân bổ lại toàn bộ phần tử
     void rehash(std::size_t bucketCount) {
         std::vector<Node*> newBuckets(bucketCount, nullptr);
         std::vector<std::pair<Node*, std::size_t>> placements;

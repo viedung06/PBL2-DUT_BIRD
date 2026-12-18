@@ -11,6 +11,7 @@ MovingPipe::MovingPipe(float startX, float gapY, float gapSize, float width, flo
       m_frequency(frequency) {
 }
 
+// cập nhật vị trí ngang và dao động lên xuống của ống
 void MovingPipe::update(float dt, float speed) {
     // 1. Cập nhật vị trí X trôi sang trái
     setX(getX() - speed * dt);
@@ -28,10 +29,14 @@ void MovingPipe::update(float dt, float speed) {
     getEffectStack().update(dt, *this);
 }
 
+// lấy biên độ dao động hiện tại
 float MovingPipe::getAmplitude() const noexcept { return m_amplitude; }
+// đặt biên độ dao động mới
 void MovingPipe::setAmplitude(float amplitude) noexcept { m_amplitude = amplitude; }
 
+// lấy tần số dao động hiện tại
 float MovingPipe::getFrequency() const noexcept { return m_frequency; }
+// đặt tần số dao động mới
 void MovingPipe::setFrequency(float frequency) noexcept { m_frequency = frequency; }
 
 } // namespace entities

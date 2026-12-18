@@ -78,6 +78,6 @@ class Bird {
         components::TimedEffect m_speedBoost;
 };
 
-} // namespace entities
+} 
 
-#endif // BIRD_HPP
+#endif 

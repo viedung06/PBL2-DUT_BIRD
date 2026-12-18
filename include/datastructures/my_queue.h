@@ -59,7 +59,7 @@ public:
         return *this;
     }
 
-    // Đẩy phần tử vào đuôi hàng đợi (Move) - O(1)
+    // thêm phần tử vào cuối hàng đợi bằng cách di chuyển quyền sở hữu
     void push(T&& value) {
         Node* newNode = new Node(std::move(value));
         if (empty()) {
@@ -71,7 +71,7 @@ public:
         ++m_size;
     }
 
-    // Đẩy phần tử vào đuôi hàng đợi (Copy) - O(1)
+    // thêm bản sao phần tử vào cuối hàng đợi
     void push(const T& value) {
         Node* newNode = new Node(value);
         if (empty()) {
@@ -83,7 +83,7 @@ public:
         ++m_size;
     }
 
-    // Hủy phần tử ở đầu hàng đợi - O(1)
+    // xóa phần tử ở đầu hàng đợi
     void pop() {
         if (empty()) {
             return;
@@ -97,7 +97,7 @@ public:
         --m_size;
     }
 
-    // Truy cập phần tử đầu hàng đợi - O(1)
+    // lấy phần tử ở đầu hàng đợi
     T& front() {
         if (empty()) {
             throw std::out_of_range("my_queue::front called on an empty queue");
@@ -105,6 +105,7 @@ public:
         return m_head->data;
     }
 
+    // lấy phần tử ở đầu hàng đợi ở chế độ chỉ đọc
     const T& front() const {
         if (empty()) {
             throw std::out_of_range("my_queue::front called on an empty queue");
@@ -112,22 +113,24 @@ public:
         return m_head->data;
     }
 
+    // kiểm tra hàng đợi có đang rỗng hay không
     bool empty() const noexcept {
         return m_size == 0;
     }
 
+    // trả về số lượng phần tử hiện có trong hàng đợi
     std::size_t size() const noexcept {
         return m_size;
     }
 
-    // Xóa sạch toàn bộ hàng đợi - O(N)
+    // xóa toàn bộ các phần tử trong hàng đợi
     void clear() noexcept {
         while (!empty()) {
             pop();
         }
     }
 
-    // Hàm duyệt phần tử (hỗ trợ update/render)
+    // duyệt qua từng phần tử từ đầu đến cuối hàng đợi
     template <typename Func>
     void forEach(Func&& func) {
         Node* curr = m_head;
@@ -137,6 +140,7 @@ public:
         }
     }
 
+    // duyệt qua từng phần tử ở chế độ chỉ đọc
     template <typename Func>
     void forEach(Func&& func) const {
         const Node* curr = m_head;

@@ -1,12 +1,9 @@
-# CMake build outputs
-build/CMakeFiles/
-build/CMakeCache.txt
-build/Makefile
-build/cmake_install.cmake
-build/compile_commands.json
-build/.ninja*
-build/*.ninja
-
+# CMake & build outputs
+build/
+build-*/
+cmake-build-*/
+out/
+*.pdb
 
 # IDEs
 .vscode/*
@@ -14,4 +11,13 @@ build/*.ninja
 .idea/
 *.sublime-workspace
 *.sublime-project
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Notes, scripts & report assets
+note.txt
+__pycache__/
+report_images/
 

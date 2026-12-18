@@ -6,6 +6,7 @@ ColliderComponent::ColliderComponent(const sf::Vector2f& sz, const sf::Vector2f&
     : offset(off), size(sz) {
 }
 
+// tính khung chữ nhật va chạm theo vị trí và tỉ lệ phóng
 sf::FloatRect ColliderComponent::getAABB(const sf::Vector2f& position, const sf::Vector2f& scale) const {
     return sf::FloatRect(
         {position.x + offset.x * scale.x, position.y + offset.y * scale.y},
@@ -13,4 +14,4 @@ sf::FloatRect ColliderComponent::getAABB(const sf::Vector2f& position, const sf:
     );
 }
 
-} // namespace components
+} 

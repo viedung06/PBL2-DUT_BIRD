@@ -14,6 +14,7 @@ LeaderboardState::LeaderboardState(StateMachine& stateMachine, int highScore)
       m_highScore(highScore) {
 }
 
+// khởi tạo giao diện bảng xếp hạng và các thẻ độ khó
 void LeaderboardState::enter() {
     const sf::Font& font = core::AssetManager::getInstance().getFont("main");
 
@@ -60,15 +61,18 @@ void LeaderboardState::enter() {
     selectTab(1); // Mặc định: NORMAL
 }
 
+// dọn dẹp khi rời màn hình bảng xếp hạng
 void LeaderboardState::exit() {
 }
 
+// chuyển sang thẻ độ khó theo chỉ số và làm mới danh sách điểm
 void LeaderboardState::selectTab(size_t index) {
     if (index >= m_difficultyIds.size()) return;
     m_currentTabIndex = index;
     refreshScores();
 }
 
+// đọc và tạo danh sách dòng chữ cho mười điểm cao nhất của thẻ hiện tại
 void LeaderboardState::refreshScores() {
     const sf::Font& font = core::AssetManager::getInstance().getFont("main");
     m_scoreEntries.clear();
@@ -103,6 +107,7 @@ void LeaderboardState::refreshScores() {
     }
 }
 
+// xử lý chọn thẻ độ khó và quay lại menu chính
 void LeaderboardState::handleInput(const sf::Event& event) {
     if (const auto* mouseMoved = event.getIf<sf::Event::MouseMoved>()) {
         m_mousePos = {static_cast<float>(mouseMoved->position.x), static_cast<float>(mouseMoved->position.y)};
@@ -132,6 +137,7 @@ void LeaderboardState::handleInput(const sf::Event& event) {
     }
 }
 
+// cập nhật trạng thái di chuột cho các nút bấm
 void LeaderboardState::update(float /*dt*/) {
     m_backButton.update(m_mousePos);
     for (auto& tabBtn : m_tabButtons) {
@@ -139,6 +145,7 @@ void LeaderboardState::update(float /*dt*/) {
     }
 }
 
+// vẽ nền, bảng điểm và các nút trên màn hình bảng xếp hạng
 void LeaderboardState::render(sf::RenderTarget& target) {
     target.clear(sf::Color(25, 20, 35));
 

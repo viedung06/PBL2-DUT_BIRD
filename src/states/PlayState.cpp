@@ -17,6 +17,7 @@ PlayState::PlayState(StateMachine& stateMachine)
     : m_stateMachine(stateMachine) {
 }
 
+// khởi tạo giao diện, thông số màn chơi và gắn sự kiện sinh hộp quà
 void PlayState::enter() {
     const std::string& currentDiff = core::DifficultyManager::getInstance().getCurrentDifficultyId();
     m_scoreSystem.setDifficulty(currentDiff);
@@ -55,7 +56,7 @@ void PlayState::enter() {
             m_stateMachine.pushState(std::make_unique<PauseState>(m_stateMachine));
         }
     });
-
+    // tinh chỉnh hộp quà vào giữa ống
     m_pipeSpawner.setOnPipeSpawned([this](const entities::Pipe& pipe) {
         const auto& preset = core::DifficultyManager::getInstance().getCurrentPreset();
         if (static_cast<float>(std::rand()) / static_cast<float>(RAND_MAX) < preset.rateGift) {
@@ -67,9 +68,11 @@ void PlayState::enter() {
     resetGame();
 }
 
+// dọn dẹp khi rời màn hình chơi
 void PlayState::exit() {
 }
 
+// đặt lại toàn bộ thực thể, bộ đếm và điểm số để bắt đầu ván mới
 void PlayState::resetGame() {
     m_bird.reset();
     m_ground.reset();
@@ -90,6 +93,7 @@ void PlayState::resetGame() {
     }
 }
 
+// xử lý điều khiển chim nhảy và tạm dừng trong trận đấu
 void PlayState::handleInput(const sf::Event& event) {
     if (m_bird.isDying() || m_bird.isDead()) {
         return; // Đang té hoặc đã chết thì không nhận input điều khiển
@@ -103,11 +107,11 @@ void PlayState::handleInput(const sf::Event& event) {
     if (m_pauseButton.handleEvent(event, m_mousePos)) {
         return;
     }
-
+    // kiểm tra bàn phím gõ gì sau đó trả về theo từng lệnh
     if (const auto* keyPressed = event.getIf<sf::Event::KeyPressed>()) {
         if (keyPressed->code == sf::Keyboard::Key::P || keyPressed->code == sf::Keyboard::Key::Escape) {
             core::AssetManager::getInstance().playSound("click");
-            m_stateMachine.pushState(std::make_unique<PauseState>(m_stateMachine));
+            m_stateMachine.pushState(std::make_unique<PauseState>(m_stateMachine)); //make_unique tạo đối tượng và quản lý bộ nhớ tự động
             return;
         }
         if (keyPressed->code == sf::Keyboard::Key::Space) {
@@ -122,6 +126,7 @@ void PlayState::handleInput(const sf::Event& event) {
     m_bird.handleEvent(event);
 }
 
+// cập nhật vật lý, ống, hộp quà, va chạm và điểm số mỗi khung hình
 void PlayState::update(float dt) {
     // 1. Cập nhật hiệu ứng chớp trắng flash khi va chạm
     if (m_flashAlpha > 0.0f) {
@@ -220,6 +225,7 @@ void PlayState::update(float dt) {
     }
 }
 
+// vẽ nền cuộn, ống, hộp quà, mặt đất, chim và bảng điểm
 void PlayState::render(sf::RenderTarget& target) {
     target.clear(sf::Color(25, 20, 35));
 

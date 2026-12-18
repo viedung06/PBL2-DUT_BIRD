@@ -4,6 +4,7 @@ namespace systems::collision {
 
 namespace {
 
+// kiểm tra chim có va chạm với bất kỳ ống nào không
 bool checkPipeCollisions(const entities::Bird& bird,
                          const datastructures::my_queue<std::unique_ptr<entities::Pipe>>& pipes) {
     const sf::FloatRect birdBox = bird.getHitbox();
@@ -21,12 +22,14 @@ bool checkPipeCollisions(const entities::Bird& bird,
     return hit;
 }
 
+// kiểm tra chim có chạm mặt đất không
 bool checkGroundCollision(const entities::Bird& bird, const entities::Ground& ground) {
     return bird.getHitbox().findIntersection(ground.getHitbox()).has_value();
 }
 
 } // anonymous namespace
 
+// kiểm tra toàn bộ va chạm của chim với ống và mặt đất rồi xử lý mất máu
 bool checkCollisions(entities::Bird& bird,
                      const datastructures::my_queue<std::unique_ptr<entities::Pipe>>& pipes,
                      const entities::Ground& ground) {

@@ -7,8 +7,7 @@
 
 namespace states {
 
-/**
- * @brief Quản lý chuyển đổi các GameState theo mô hình ngăn xếp (Stack-based)
+/* Quản lý chuyển đổi các GameState theo mô hình ngăn xếp (Stack-based)
  * Hỗ trợ chuyển đổi hoãn lại (Pending Actions) để an toàn tuyệt đối khi chuyển State giữa frame.
  */
 class StateMachine {

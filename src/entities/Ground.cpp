@@ -12,6 +12,7 @@ Ground::Ground() {
     setTexture(groundTex);
 }
 
+// khởi tạo các hình khối màu dự phòng khi thiếu ảnh mặt đất
 void Ground::initFallbackShapes() {
     const float grassHeight = 16.0f;
     const float dirtHeight = m_height - grassHeight;
@@ -29,10 +30,12 @@ void Ground::initFallbackShapes() {
     m_dirtShape.setFillColor(sf::Color(222, 215, 150));
 }
 
+// gán hình ảnh cho mặt đất
 void Ground::setTexture(const sf::Texture& texture) {
     m_sprite.emplace(texture);
 }
 
+// cuộn mặt đất sang trái theo tốc độ hiện tại
 void Ground::update(float dt, float speed) {
     if (m_isPaused) return;
 
@@ -42,11 +45,13 @@ void Ground::update(float dt, float speed) {
     }
 }
 
+// đặt lại vị trí cuộn và trạng thái tạm dừng của mặt đất
 void Ground::reset() {
     m_offsetX = 0.0f;
     m_isPaused = false;
 }
 
+// lấy vùng va chạm của mặt đất
 sf::FloatRect Ground::getHitbox() const {
     return sf::FloatRect(
         {0.0f, m_posY + GameConfig::HITBOX_GROUND_INSET_Y},
@@ -54,18 +59,22 @@ sf::FloatRect Ground::getHitbox() const {
     );
 }
 
+// lấy khung bao hình ảnh của mặt đất
 sf::FloatRect Ground::getBounds() const {
     return sf::FloatRect({0.0f, m_posY}, {m_width, m_height});
 }
 
+// lấy tọa độ dọc mép trên mặt đất
 float Ground::getOffsetY() const {
     return m_posY;
 }
 
+// tạm dừng hoặc tiếp tục cuộn mặt đất
 void Ground::setPaused(bool paused) {
     m_isPaused = paused;
 }
 
+// vẽ lặp lại ảnh mặt đất phủ kín chiều ngang màn hình
 void Ground::render(sf::RenderTarget& target) {
     if (m_sprite.has_value()) {
         const float tileWidth = 48.0f;

@@ -14,11 +14,13 @@ PauseState::PauseState(StateMachine& stateMachine)
     m_overlay.setFillColor(sf::Color(0, 0, 0, 160));
 }
 
+// cập nhật chữ hiển thị trên nút bật tắt âm thanh
 void PauseState::updateAudioButtonLabel() {
     bool isMuted = core::AssetManager::getInstance().isMuted();
     m_audioButton.setLabel(isMuted ? "SOUND: OFF" : "SOUND: ON");
 }
 
+// khởi tạo giao diện và các nút bấm khi vào màn hình tạm dừng
 void PauseState::enter() {
     const sf::Font& font = core::AssetManager::getInstance().getFont("main");
 
@@ -64,9 +66,11 @@ void PauseState::enter() {
     });
 }
 
+// dọn dẹp khi rời màn hình tạm dừng
 void PauseState::exit() {
 }
 
+// xử lý bấm nút và phím tắt trên màn hình tạm dừng
 void PauseState::handleInput(const sf::Event& event) {
     if (const auto* mouseMoved = event.getIf<sf::Event::MouseMoved>()) {
         m_mousePos = {static_cast<float>(mouseMoved->position.x), static_cast<float>(mouseMoved->position.y)};
@@ -100,6 +104,7 @@ void PauseState::handleInput(const sf::Event& event) {
     }
 }
 
+// cập nhật trạng thái di chuột cho các nút bấm
 void PauseState::update(float /*dt*/) {
     m_resumeButton.update(m_mousePos);
     m_audioButton.update(m_mousePos);
@@ -107,6 +112,7 @@ void PauseState::update(float /*dt*/) {
     m_menuButton.update(m_mousePos);
 }
 
+// vẽ lớp phủ tối và các nút bấm của màn hình tạm dừng
 void PauseState::render(sf::RenderTarget& target) {
     target.draw(m_overlay);
 
