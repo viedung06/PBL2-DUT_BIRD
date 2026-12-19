@@ -10,9 +10,8 @@
 
 namespace states {
 
-MenuState::MenuState(StateMachine& stateMachine, int highScore)
-    : m_stateMachine(stateMachine),
-      m_highScore(highScore) {
+MenuState::MenuState(StateMachine& stateMachine)
+    : m_stateMachine(stateMachine) {
 }
 
 // cập nhật chữ hiển thị trên nút bật tắt âm thanh
@@ -44,6 +43,15 @@ void MenuState::enter() {
     m_titleText->setOrigin({titleBounds.position.x + titleBounds.size.x / 2.0f, titleBounds.position.y + titleBounds.size.y / 2.0f});
     m_titleText->setPosition({static_cast<float>(GameConfig::WINDOW_WIDTH) / 2.0f, 85.0f});
 
+    // Signature
+    m_creditText.emplace(font, "Made by Dung & Huy", 12);
+    m_creditText->setFillColor(sf::Color(255, 255, 255));
+    m_creditText->setOutlineThickness(1.2f);
+    m_creditText->setOutlineColor(sf::Color(40, 40, 40));
+    auto creditBounds = m_creditText->getLocalBounds();
+    m_creditText->setOrigin({creditBounds.position.x + creditBounds.size.x / 2.0f, creditBounds.position.y + creditBounds.size.y / 2.0f});
+    m_creditText->setPosition({static_cast<float>(GameConfig::WINDOW_WIDTH) / 2.0f, 125.0f});
+
     // Nút Bật/Tắt âm thanh (Góc trên bên phải)
     m_audioButton = ui::Button(font, "SOUND: ON", {static_cast<float>(GameConfig::WINDOW_WIDTH) - 68.0f, 26.0f}, {115.0f, 32.0f}, 14);
     m_audioButton.setCallback([this]() {
@@ -66,7 +74,7 @@ void MenuState::enter() {
     m_leaderboardButton = ui::Button(font, "LEADERBOARD", {static_cast<float>(GameConfig::WINDOW_WIDTH) / 2.0f, 375.0f}, {210.0f, 48.0f}, 20);
     m_leaderboardButton.setCallback([this]() {
         core::AssetManager::getInstance().playSound("click");
-        m_stateMachine.changeState(std::make_unique<LeaderboardState>(m_stateMachine, m_highScore));
+        m_stateMachine.changeState(std::make_unique<LeaderboardState>(m_stateMachine));
     });
 
     // Cache sprites
@@ -88,10 +96,6 @@ void MenuState::enter() {
     m_tipText->setPosition({static_cast<float>(GameConfig::WINDOW_WIDTH) / 2.0f, 595.0f});
 
     refreshTexts();
-}
-
-// dọn dẹp khi rời màn hình chính
-void MenuState::exit() {
 }
 
 // cập nhật nội dung chữ hiển thị độ khó, gói quà và hình nền
@@ -185,7 +189,7 @@ void MenuState::handleInput(const sf::Event& event) {
             m_stateMachine.changeState(std::make_unique<PlayState>(m_stateMachine));
         } else if (keyPressed->code == sf::Keyboard::Key::L) {
             core::AssetManager::getInstance().playSound("click");
-            m_stateMachine.changeState(std::make_unique<LeaderboardState>(m_stateMachine, m_highScore));
+            m_stateMachine.changeState(std::make_unique<LeaderboardState>(m_stateMachine));
         } else if (keyPressed->code == sf::Keyboard::Key::D) {
             core::DifficultyManager::getInstance().cycleDifficulty();
             core::AssetManager::getInstance().playSound("click");
@@ -238,6 +242,7 @@ void MenuState::render(sf::RenderTarget& target) {
     }
 
     if (m_titleText.has_value()) target.draw(*m_titleText);
+    if (m_creditText.has_value()) target.draw(*m_creditText);
 
     // Nút bấm
     m_audioButton.render(target);

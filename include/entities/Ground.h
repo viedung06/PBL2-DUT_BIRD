@@ -28,9 +28,6 @@ public:
     void render(sf::RenderTarget& target);
 
 private:
-    void initFallbackShapes();
-
-
     float m_offsetX{0.0f};
     float m_width{static_cast<float>(GameConfig::WINDOW_WIDTH)};
     float m_height{GameConfig::GROUND_HEIGHT};
@@ -38,10 +35,6 @@ private:
     bool m_isPaused{false};
 
     std::optional<sf::Sprite> m_sprite;
-
-    sf::RectangleShape m_grassShape;
-    sf::RectangleShape m_dirtShape;
-    sf::RectangleShape m_grassStripe;
 };
 
 } // namespace entities

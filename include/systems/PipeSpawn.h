@@ -2,7 +2,6 @@
 #define PIPE_SPAWNER_SYSTEM_HPP
 
 #include <SFML/Graphics.hpp>
-#include <vector>
 #include <memory>
 #include <functional>
 #include "entities/Pipe.h"
@@ -23,12 +22,11 @@ class PipeSpawnerSystem {
 
     
         datastructures::my_queue<std::unique_ptr<entities::Pipe>> m_pipesQueue;
-        float m_spawnInterval{GameConfig::PIPE_SPAWN_INTERVAL};
         float m_spawnTimer{0.0f};
         bool m_isPaused{false};
         std::function<void(const entities::Pipe&)> m_onPipeSpawned;
     public:
-        explicit PipeSpawnerSystem(float spawnInterval = GameConfig::PIPE_SPAWN_INTERVAL);
+        PipeSpawnerSystem() = default;
         ~PipeSpawnerSystem() = default;
 
         // Ngăn chặn copy để quản lý tài nguyên unique_ptr an toàn
@@ -42,7 +40,7 @@ class PipeSpawnerSystem {
         void update(float dt,float speed = GameConfig::PIPE_SPEED);
 
         // Vẽ toàn bộ các cặp ống lên target
-        void draw(sf::RenderTarget& target, sf::RenderStates states = sf::RenderStates::Default);
+        void draw(sf::RenderTarget& target);
 
         // Kiểm tra nếu chim vừa vượt qua một ống chưa được tính điểm (trả về true để cộng điểm)
         bool checkPassedPipe(float birdX);

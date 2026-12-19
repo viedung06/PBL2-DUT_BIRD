@@ -6,7 +6,6 @@
 
 namespace ui {
 
-void centerOrigin(sf::Text& text);
 sf::Sprite makeBackgroundSprite(const std::string& textureKey, float targetHeight);
 
 } // namespace ui

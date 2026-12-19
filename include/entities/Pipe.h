@@ -4,7 +4,6 @@
 #include <SFML/Graphics.hpp>
 #include <optional>
 #include "core/GameConfig.h"
-#include "systems/PipeEffect.h"
 
 namespace entities {
 
@@ -42,16 +41,10 @@ public:
     void setGapSize(float gapSize);
 
     float getWidth() const;
-    float getSpeed() const;
-    void setSpeed(float speed);
-
-    systems::PipeEffectStack& getEffectStack();
-    const systems::PipeEffectStack& getEffectStack() const;
 
     void render(sf::RenderTarget& target);
 
 private:
-    void initFallbackShapes();
     void updateVisuals();
 
     float m_x{0.0f};
@@ -62,13 +55,6 @@ private:
 
     std::optional<sf::Sprite> m_spriteTop;
     std::optional<sf::Sprite> m_spriteBottom;
-
-    sf::RectangleShape m_topBodyShape;
-    sf::RectangleShape m_topRimShape;
-    sf::RectangleShape m_bottomBodyShape;
-    sf::RectangleShape m_bottomRimShape;
-
-    systems::PipeEffectStack m_effectStack;
 };
 
 } // namespace entities

@@ -183,14 +183,14 @@ void GameOverState::enter() {
     m_menuButton = ui::Button(font, "MENU", {static_cast<float>(GameConfig::WINDOW_WIDTH) / 2.0f, 448.0f}, {210.0f, 48.0f}, 20);
     m_menuButton.setCallback([this]() {
         core::AssetManager::getInstance().playSound("click");
-        m_stateMachine.changeState(std::make_unique<MenuState>(m_stateMachine, m_highScore));
+        m_stateMachine.changeState(std::make_unique<MenuState>(m_stateMachine));
     });
 
     // Nút LEADERBOARD (Xem bảng xếp hạng)
     m_leaderboardButton = ui::Button(font, "LEADERBOARD", {static_cast<float>(GameConfig::WINDOW_WIDTH) / 2.0f, 510.0f}, {210.0f, 46.0f}, 18);
     m_leaderboardButton.setCallback([this]() {
         core::AssetManager::getInstance().playSound("click");
-        m_stateMachine.changeState(std::make_unique<LeaderboardState>(m_stateMachine, m_highScore));
+        m_stateMachine.changeState(std::make_unique<LeaderboardState>(m_stateMachine));
     });
 
     // Cache sprites
@@ -200,10 +200,6 @@ void GameOverState::enter() {
     m_panelSprite.emplace(panelTex);
     m_panelSprite->setScale({1.75f, 1.6f});
     m_panelSprite->setPosition({30.0f, 160.0f});
-}
-
-// dọn dẹp khi rời màn hình kết thúc
-void GameOverState::exit() {
 }
 
 // xử lý bấm nút và phím tắt chơi lại, về menu hoặc xem bảng xếp hạng
@@ -222,10 +218,10 @@ void GameOverState::handleInput(const sf::Event& event) {
             m_stateMachine.changeState(std::make_unique<PlayState>(m_stateMachine));
         } else if (keyPressed->code == sf::Keyboard::Key::M || keyPressed->code == sf::Keyboard::Key::Escape) {
             core::AssetManager::getInstance().playSound("click");
-            m_stateMachine.changeState(std::make_unique<MenuState>(m_stateMachine, m_highScore));
+            m_stateMachine.changeState(std::make_unique<MenuState>(m_stateMachine));
         } else if (keyPressed->code == sf::Keyboard::Key::L) {
             core::AssetManager::getInstance().playSound("click");
-            m_stateMachine.changeState(std::make_unique<LeaderboardState>(m_stateMachine, m_highScore));
+            m_stateMachine.changeState(std::make_unique<LeaderboardState>(m_stateMachine));
         }
     }
 }

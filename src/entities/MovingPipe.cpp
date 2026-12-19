@@ -24,9 +24,6 @@ void MovingPipe::update(float dt, float speed) {
     // Giữ gapY nằm trong biên an toàn cách mép trên và mặt đất
     newGapY = std::clamp(newGapY, GameConfig::PIPE_MIN_GAP_Y + 15.0f, GameConfig::PIPE_MAX_GAP_Y - 15.0f);
     setGapY(newGapY);
-
-    // 3. Cập nhật PipeEffectStack nếu có hiệu ứng bổ trợ
-    getEffectStack().update(dt, *this);
 }
 
 // lấy biên độ dao động hiện tại

@@ -9,9 +9,8 @@
 
 namespace states {
 
-LeaderboardState::LeaderboardState(StateMachine& stateMachine, int highScore)
-    : m_stateMachine(stateMachine),
-      m_highScore(highScore) {
+LeaderboardState::LeaderboardState(StateMachine& stateMachine)
+    : m_stateMachine(stateMachine) {
 }
 
 // khởi tạo giao diện bảng xếp hạng và các thẻ độ khó
@@ -47,7 +46,7 @@ void LeaderboardState::enter() {
     m_backButton = ui::Button(font, "BACK", {static_cast<float>(GameConfig::WINDOW_WIDTH) / 2.0f, 595.0f}, {160.0f, 42.0f}, 18);
     m_backButton.setCallback([this]() {
         core::AssetManager::getInstance().playSound("click");
-        m_stateMachine.changeState(std::make_unique<MenuState>(m_stateMachine, m_highScore));
+        m_stateMachine.changeState(std::make_unique<MenuState>(m_stateMachine));
     });
 
     // Cache sprites
@@ -59,10 +58,6 @@ void LeaderboardState::enter() {
     m_panelSprite->setPosition({30.0f, 115.0f});
 
     selectTab(1); // Mặc định: NORMAL
-}
-
-// dọn dẹp khi rời màn hình bảng xếp hạng
-void LeaderboardState::exit() {
 }
 
 // chuyển sang thẻ độ khó theo chỉ số và làm mới danh sách điểm
@@ -126,7 +121,7 @@ void LeaderboardState::handleInput(const sf::Event& event) {
     if (const auto* keyPressed = event.getIf<sf::Event::KeyPressed>()) {
         if (keyPressed->code == sf::Keyboard::Key::Escape || keyPressed->code == sf::Keyboard::Key::Backspace || keyPressed->code == sf::Keyboard::Key::M) {
             core::AssetManager::getInstance().playSound("click");
-            m_stateMachine.changeState(std::make_unique<MenuState>(m_stateMachine, m_highScore));
+            m_stateMachine.changeState(std::make_unique<MenuState>(m_stateMachine));
         } else if (keyPressed->code == sf::Keyboard::Key::Tab || keyPressed->code == sf::Keyboard::Key::Right) {
             core::AssetManager::getInstance().playSound("click");
             selectTab((m_currentTabIndex + 1) % m_difficultyIds.size());

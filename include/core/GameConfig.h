@@ -36,8 +36,6 @@ namespace GameConfig {
     inline constexpr float PIPE_MAX_GAP_Y = GROUND_Y - 130.0f;            // Điểm tâm gap tối đa cách mặt đất (398.0f)
 
     // Collision & Shrunk Hitbox settings (tạo cảm giác va chạm công bằng cho người chơi)
-    inline constexpr float HITBOX_BIRD_INSET_X = 6.0f;   // Co lùi mép ngang của chim (bỏ lông đuôi/mỏ thừa)
-    inline constexpr float HITBOX_BIRD_INSET_Y = 5.0f;   // Co lùi mép dọc của chim (bỏ mào/chân thừa)
     inline constexpr float HITBOX_PIPE_INSET_X = 4.0f;   // Co lùi mép hai bên thành ống
     inline constexpr float HITBOX_PIPE_INSET_Y = 4.0f;   // Co lùi mép miệng ống
     inline constexpr float HITBOX_GROUND_INSET_Y = 4.0f; // Co lùi mặt trên của cỏ
@@ -46,11 +44,10 @@ namespace GameConfig {
     inline constexpr float SCALE_ENLARGE = 1.2f;
     inline constexpr float SCALE_SPEED = 2.0f;
 
-    // Phân bố xác suất các hiệu ứng của hộp quà (Tổng = 1.0)
+    // Phân bố xác suất các hiệu ứng của hộp quà (phần còn lại 20% là SpeedBoost)
     inline constexpr float RATE_COIN = 0.35f;       // 35% xuất hiện CoinItem (+3 điểm)
     inline constexpr float RATE_SHIELD = 0.25f;     // 25% xuất hiện Khiên bảo vệ (Shield)
     inline constexpr float RATE_ENLARGE = 0.20f;    // 20% xuất hiện Phóng to (Enlarge)
-    inline constexpr float RATE_SPEEDBOOST = 0.20f; // 20% xuất hiện Tăng tốc độ (SpeedBoost)
     inline constexpr int COIN_BONUS_POINTS = 3;     // Số điểm thưởng khi ăn CoinItem
 
 }

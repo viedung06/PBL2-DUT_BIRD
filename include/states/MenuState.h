@@ -12,11 +12,10 @@ class StateMachine;
 
 class MenuState : public GameState {
 public:
-    explicit MenuState(StateMachine& stateMachine, int highScore = 0);
+    explicit MenuState(StateMachine& stateMachine);
     ~MenuState() override = default;
 
     void enter() override;
-    void exit() override;
 
     void handleInput(const sf::Event& event) override;
     void update(float dt) override;
@@ -29,10 +28,10 @@ private:
 
 
     StateMachine& m_stateMachine;
-    int m_highScore{0};
     float m_birdBobTimer{0.0f};
 
     std::optional<sf::Text> m_titleText;
+    std::optional<sf::Text> m_creditText;
     std::optional<sf::Text> m_difficultyText;
     std::optional<sf::Text> m_giftSkinText;
     std::optional<sf::Text> m_backgroundText;

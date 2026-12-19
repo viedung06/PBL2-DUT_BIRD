@@ -5,29 +5,9 @@
 namespace entities {
 
 Ground::Ground() {
-    initFallbackShapes();
-
     // Nạp texture kim loại từ AssetManager
     const sf::Texture& groundTex = core::AssetManager::getInstance().getTexture("ground.metal");
     setTexture(groundTex);
-}
-
-// khởi tạo các hình khối màu dự phòng khi thiếu ảnh mặt đất
-void Ground::initFallbackShapes() {
-    const float grassHeight = 16.0f;
-    const float dirtHeight = m_height - grassHeight;
-
-    m_grassShape.setSize({m_width, grassHeight});
-    m_grassShape.setPosition({0.0f, m_posY});
-    m_grassShape.setFillColor(sf::Color(115, 191, 46));
-
-    m_grassStripe.setSize({m_width, 4.0f});
-    m_grassStripe.setPosition({0.0f, m_posY + grassHeight - 4.0f});
-    m_grassStripe.setFillColor(sf::Color(90, 160, 35));
-
-    m_dirtShape.setSize({m_width, dirtHeight});
-    m_dirtShape.setPosition({0.0f, m_posY + grassHeight});
-    m_dirtShape.setFillColor(sf::Color(222, 215, 150));
 }
 
 // gán hình ảnh cho mặt đất
@@ -76,18 +56,16 @@ void Ground::setPaused(bool paused) {
 
 // vẽ lặp lại ảnh mặt đất phủ kín chiều ngang màn hình
 void Ground::render(sf::RenderTarget& target) {
-    if (m_sprite.has_value()) {
-        const float tileWidth = 48.0f;
-        float startX = -m_offsetX;
+    if (!m_sprite.has_value()) {
+        return;
+    }
 
-        for (float x = startX; x < m_width + tileWidth; x += tileWidth) {
-            m_sprite->setPosition({x, m_posY});
-            target.draw(*m_sprite);
-        }
-    } else {
-        target.draw(m_grassShape);
-        target.draw(m_grassStripe);
-        target.draw(m_dirtShape);
+    const float tileWidth = 48.0f;
+    float startX = -m_offsetX;
+
+    for (float x = startX; x < m_width + tileWidth; x += tileWidth) {
+        m_sprite->setPosition({x, m_posY});
+        target.draw(*m_sprite);
     }
 }
 

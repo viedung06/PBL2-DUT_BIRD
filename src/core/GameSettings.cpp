@@ -2,7 +2,6 @@
 #include "core/AssetManager.h"
 #include <fstream>
 #include <iostream>
-#include <sstream>
 
 namespace core {
 
@@ -43,11 +42,8 @@ void GameSettings::load(const std::string& path) {
             std::string val = trim(line.substr(colon + 1)); // trim dùng để loại bỏ khoảng trắng đầu cuối
 
             try {
-                if (key == "difficulty") difficulty = val;
-                else if (key == "giftSkin") giftSkin = val;
+                if (key == "giftSkin") giftSkin = val;
                 else if (key == "backgroundTheme") backgroundTheme = val;
-                else if (key == "masterVolume") masterVolume = std::stof(val); //stof : string to float
-                else if (key == "sfxVolume") sfxVolume = std::stof(val);
                 else if (key == "muted") muted = (val == "true" || val == "1");
             } catch (...) {
             }
@@ -65,11 +61,8 @@ void GameSettings::save(const std::string& path) {
 
     // Ghi dữ liệu vào file JSON
     file << "{\n";
-    file << "  \"difficulty\": \"" << difficulty << "\",\n";
     file << "  \"giftSkin\": \"" << giftSkin << "\",\n";
     file << "  \"backgroundTheme\": \"" << backgroundTheme << "\",\n";
-    file << "  \"masterVolume\": " << masterVolume << ",\n";
-    file << "  \"sfxVolume\": " << sfxVolume << ",\n";
     file << "  \"muted\": " << (muted ? "true" : "false") << "\n";
     file << "}\n";
 }

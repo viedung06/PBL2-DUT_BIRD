@@ -1,8 +1,6 @@
 #include "core/AssetManager.h"
 #include <fstream>
 #include <iostream>
-#include <sstream>
-#include <algorithm>
 
 namespace core {
 
@@ -56,9 +54,7 @@ void AssetManager::createFallbackTexture() {
 
 // nạp phông chữ dự phòng mặc định
 void AssetManager::createFallbackFont() {
-    if (m_fallbackFont.openFromFile("assets/fonts/arial.ttf")) {
-        m_hasFallbackFont = true;
-    } else {
+    if (!m_fallbackFont.openFromFile("assets/fonts/arial.ttf")) {
         std::cerr << "[AssetManager WARNING] Failed to load default font assets/fonts/arial.ttf" << std::endl;
     }
 }
@@ -126,19 +122,8 @@ void AssetManager::registerSoundPath(const std::string& key, const std::string& 
     m_soundPaths[key] = filePath;
 }
 
-// tìm mã khóa thật thông qua bảng tên thay thế
-std::string AssetManager::resolveKey(const std::string& key) const {
-    auto it = m_aliases.find(key);
-    if (it != m_aliases.end()) {
-        return it->second;
-    }
-    return key;
-}
-
 // lấy ảnh từ bộ nhớ đệm hoặc nạp từ tệp khi cần
-const sf::Texture& AssetManager::getTexture(const std::string& rawKey) {
-    std::string key = resolveKey(rawKey);
-
+const sf::Texture& AssetManager::getTexture(const std::string& key) {
     auto it = m_textures.find(key);
     if (it != m_textures.end()) {
         return it->second;
@@ -208,18 +193,12 @@ const sf::SoundBuffer* AssetManager::getSoundBuffer(const std::string& key) {
     return &inserted.first->second;
 }
 
-// tính mức âm lượng thực tế sau khi kết hợp âm lượng tổng và hiệu ứng
-float AssetManager::getEffectiveVolume() const {
-    if (m_isMuted) return 0.0f;
-    return (m_masterVolume / 100.0f) * (m_sfxVolume / 100.0f) * 100.0f;
-}
-
 // cập nhật âm lượng cho toàn bộ các kênh đang phát
 void AssetManager::updateChannelVolumes() {
-    float effVol = getEffectiveVolume();
+    const float volume = m_isMuted ? 0.0f : 100.0f;
     for (auto& ch : m_audioChannels) {
         if (ch.sound) {
-            ch.sound->setVolume(effVol);
+            ch.sound->setVolume(volume);
         }
     }
 }
@@ -254,30 +233,8 @@ void AssetManager::playSound(const std::string& key) {
         targetChannel->sound->setBuffer(*buffer);
     }
 
-    targetChannel->currentKey = key;
-    targetChannel->sound->setVolume(getEffectiveVolume());
+    targetChannel->sound->setVolume(m_isMuted ? 0.0f : 100.0f);
     targetChannel->sound->play();
-}
-
-// dừng phát toàn bộ các kênh âm thanh
-void AssetManager::stopAllSounds() {
-    for (auto& ch : m_audioChannels) {
-        if (ch.sound) {
-            ch.sound->stop();
-        }
-    }
-}
-
-// đặt mức âm lượng tổng
-void AssetManager::setMasterVolume(float volume) {
-    m_masterVolume = std::clamp(volume, 0.0f, 100.0f);
-    updateChannelVolumes();
-}
-
-// đặt mức âm lượng hiệu ứng
-void AssetManager::setSfxVolume(float volume) {
-    m_sfxVolume = std::clamp(volume, 0.0f, 100.0f);
-    updateChannelVolumes();
 }
 
 // bật hoặc tắt trạng thái im lặng của âm thanh
@@ -289,25 +246,6 @@ void AssetManager::setMuted(bool muted) {
 // đảo ngược trạng thái bật tắt âm thanh
 void AssetManager::toggleMute() {
     setMuted(!m_isMuted);
-}
-
-// giải phóng toàn bộ tài nguyên ảnh, phông chữ và âm thanh
-void AssetManager::clear() {
-    stopAllSounds();
-    m_textures.clear();
-    m_fonts.clear();
-    m_soundBuffers.clear();
-    m_audioChannels.clear();
-}
-
-// lấy mức âm lượng tổng hiện tại
-float AssetManager::getMasterVolume() const {
-    return m_masterVolume;
-}
-
-// lấy mức âm lượng hiệu ứng hiện tại
-float AssetManager::getSfxVolume() const {
-    return m_sfxVolume;
 }
 
 // kiểm tra xem âm thanh có đang bị tắt hay không

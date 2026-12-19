@@ -6,7 +6,7 @@
 namespace core {
 
 /**
- * @brief Quản lý cài đặt người dùng (độ khó, skin hộp quà đã chọn, âm lượng, mute)
+ * @brief Quản lý cài đặt người dùng (skin hộp quà, hình nền, trạng thái tắt âm)
  */
 class GameSettings {
     public:
@@ -22,11 +22,8 @@ class GameSettings {
         void cycleBackground();
         void toggleMuteAndSave();
 
-        std::string difficulty{"normal"};
         std::string giftSkin{"gift.classic"};
         std::string backgroundTheme{"background.city_dusk"};
-        float masterVolume{100.0f};
-        float sfxVolume{100.0f};
         bool muted{false};
 
     private:

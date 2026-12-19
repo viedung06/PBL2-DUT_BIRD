@@ -14,11 +14,10 @@ class StateMachine;
 
 class LeaderboardState : public GameState {
 public:
-    explicit LeaderboardState(StateMachine& stateMachine, int highScore = 0);
+    explicit LeaderboardState(StateMachine& stateMachine);
     ~LeaderboardState() override = default;
 
     void enter() override;
-    void exit() override;
 
     void handleInput(const sf::Event& event) override;
     void update(float dt) override;
@@ -30,7 +29,6 @@ private:
 
 
     StateMachine& m_stateMachine;
-    int m_highScore{0};
 
     std::optional<sf::Text> m_titleText;
     std::vector<ui::Button> m_tabButtons;

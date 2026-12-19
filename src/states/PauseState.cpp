@@ -66,10 +66,6 @@ void PauseState::enter() {
     });
 }
 
-// dọn dẹp khi rời màn hình tạm dừng
-void PauseState::exit() {
-}
-
 // xử lý bấm nút và phím tắt trên màn hình tạm dừng
 void PauseState::handleInput(const sf::Event& event) {
     if (const auto* mouseMoved = event.getIf<sf::Event::MouseMoved>()) {
@@ -87,9 +83,7 @@ void PauseState::handleInput(const sf::Event& event) {
             m_stateMachine.popState();
         } else if (keyPressed->code == sf::Keyboard::Key::S || keyPressed->code == sf::Keyboard::Key::M) {
             // Phím S / M: Bật / Tắt âm thanh
-            core::AssetManager::getInstance().toggleMute();
-            core::GameSettings::getInstance().muted = core::AssetManager::getInstance().isMuted();
-            core::GameSettings::getInstance().save();
+            core::GameSettings::getInstance().toggleMuteAndSave();
             updateAudioButtonLabel();
             if (!core::AssetManager::getInstance().isMuted()) {
                 core::AssetManager::getInstance().playSound("click");

@@ -6,36 +6,9 @@ namespace entities {
 
 Pipe::Pipe(float startX, float gapY, float gapSize, float width)
     : m_x(startX), m_gapY(gapY), m_gapSize(gapSize), m_width(width) {
-    initFallbackShapes();
-
     // Nạp texture kim loại từ AssetManager
     const sf::Texture& pipeTex = core::AssetManager::getInstance().getTexture("pipe.metal");
     setTexture(pipeTex, pipeTex);
-
-    updateVisuals();
-}
-
-// tạo các hình chữ nhật màu dự phòng cho ống khi thiếu ảnh
-void Pipe::initFallbackShapes() {
-    sf::Color pipeColor(115, 191, 46);
-    sf::Color outlineColor(60, 120, 20);
-    const float outlineThickness = 2.0f;
-
-    m_topBodyShape.setFillColor(pipeColor);
-    m_topBodyShape.setOutlineThickness(outlineThickness);
-    m_topBodyShape.setOutlineColor(outlineColor);
-
-    m_topRimShape.setFillColor(pipeColor);
-    m_topRimShape.setOutlineThickness(outlineThickness);
-    m_topRimShape.setOutlineColor(outlineColor);
-
-    m_bottomBodyShape.setFillColor(pipeColor);
-    m_bottomBodyShape.setOutlineThickness(outlineThickness);
-    m_bottomBodyShape.setOutlineColor(outlineColor);
-
-    m_bottomRimShape.setFillColor(pipeColor);
-    m_bottomRimShape.setOutlineThickness(outlineThickness);
-    m_bottomRimShape.setOutlineColor(outlineColor);
 }
 
 // gán ảnh cho ống trên và ống dưới rồi cập nhật hiển thị
@@ -45,46 +18,28 @@ void Pipe::setTexture(const sf::Texture& topTexture, const sf::Texture& bottomTe
     updateVisuals();
 }
 
-// di chuyển cặp ống sang trái và cập nhật hiệu ứng
+// di chuyển cặp ống sang trái
 void Pipe::update(float dt, float speed) {
     m_x -= speed * dt;
-    m_effectStack.update(dt, *this);
     updateVisuals();
 }
 
 // tính lại kích thước và vị trí hiển thị của hai ống
 void Pipe::updateVisuals() {
-    const float halfGap = m_gapSize / 2.0f;
-    const float topHeight = std::max(0.0f, m_gapY - halfGap);
-    const float bottomY = m_gapY + halfGap;
-    const float bottomHeight = std::max(0.0f, GameConfig::GROUND_Y - bottomY);
-
-    if (m_spriteTop.has_value() && m_spriteBottom.has_value()) {
-        auto topBounds = m_spriteTop->getLocalBounds();
-        float texWidth = topBounds.size.x > 0.0f ? topBounds.size.x : 70.0f;
-        float scaleX = m_width / texWidth;
-
-        m_spriteTop->setScale({scaleX, -1.0f});
-        m_spriteTop->setPosition({m_x, m_gapY - halfGap});
-
-        m_spriteBottom->setScale({scaleX, 1.0f});
-        m_spriteBottom->setPosition({m_x, m_gapY + halfGap});
-    } else {
-        const float rimHeight = 24.0f;
-        const float rimExtraWidth = 8.0f;
-
-        m_topBodyShape.setSize({m_width, std::max(0.0f, topHeight - rimHeight)});
-        m_topBodyShape.setPosition({m_x, 0.0f});
-
-        m_topRimShape.setSize({m_width + rimExtraWidth, rimHeight});
-        m_topRimShape.setPosition({m_x - rimExtraWidth / 2.0f, std::max(0.0f, topHeight - rimHeight)});
-
-        m_bottomRimShape.setSize({m_width + rimExtraWidth, rimHeight});
-        m_bottomRimShape.setPosition({m_x - rimExtraWidth / 2.0f, bottomY});
-
-        m_bottomBodyShape.setSize({m_width, std::max(0.0f, bottomHeight - rimHeight)});
-        m_bottomBodyShape.setPosition({m_x, bottomY + rimHeight});
+    if (!m_spriteTop.has_value() || !m_spriteBottom.has_value()) {
+        return;
     }
+
+    const float halfGap = m_gapSize / 2.0f;
+    auto topBounds = m_spriteTop->getLocalBounds();
+    float texWidth = topBounds.size.x > 0.0f ? topBounds.size.x : 70.0f;
+    float scaleX = m_width / texWidth;
+
+    m_spriteTop->setScale({scaleX, -1.0f});
+    m_spriteTop->setPosition({m_x, m_gapY - halfGap});
+
+    m_spriteBottom->setScale({scaleX, 1.0f});
+    m_spriteBottom->setPosition({m_x, m_gapY + halfGap});
 }
 
 // kiểm tra xem cặp ống đã trôi ra khỏi mép trái màn hình chưa
@@ -163,28 +118,12 @@ void Pipe::setGapSize(float gapSize) {
 // lấy chiều rộng thân ống
 float Pipe::getWidth() const { return m_width; }
 
-// vẽ cặp ống và hiệu ứng kèm theo lên màn hình
+// vẽ cặp ống lên màn hình
 void Pipe::render(sf::RenderTarget& target) {
     if (m_spriteTop.has_value() && m_spriteBottom.has_value()) {
         target.draw(*m_spriteTop);
         target.draw(*m_spriteBottom);
-    } else {
-        target.draw(m_topBodyShape);
-        target.draw(m_topRimShape);
-        target.draw(m_bottomRimShape);
-        target.draw(m_bottomBodyShape);
     }
-    m_effectStack.render(target, *this);
-}
-
-// lấy danh sách hiệu ứng của ống để chỉnh sửa
-systems::PipeEffectStack& Pipe::getEffectStack() {
-    return m_effectStack;
-}
-
-// lấy danh sách hiệu ứng của ống ở chế độ chỉ đọc
-const systems::PipeEffectStack& Pipe::getEffectStack() const {
-    return m_effectStack;
 }
 
 } // namespace entities

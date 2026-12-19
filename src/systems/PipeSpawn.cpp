@@ -11,12 +11,6 @@ std::mt19937 g_rng(g_rd());
 std::uniform_real_distribution<float> g_dist01(0.0f, 1.0f);
 }
 
-PipeSpawnerSystem::PipeSpawnerSystem(float spawnInterval)
-    : m_spawnInterval(spawnInterval),
-      m_spawnTimer(0.0f),
-      m_isPaused(false) {
-}
-
 // cập nhật bộ đếm sinh ống, di chuyển ống và xóa ống đã ra khỏi màn hình
 void PipeSpawnerSystem::update(float dt, float speed) {
     if (m_isPaused) {
@@ -91,7 +85,7 @@ void PipeSpawnerSystem::setOnPipeSpawned(std::function<void(const entities::Pipe
 }
 
 // vẽ toàn bộ các cặp ống đang có trong hàng đợi
-void PipeSpawnerSystem::draw(sf::RenderTarget& target, sf::RenderStates /*states*/) {
+void PipeSpawnerSystem::draw(sf::RenderTarget& target) {
     m_pipesQueue.forEach([&target](std::unique_ptr<entities::Pipe>& pipe) {
         if (pipe) {
             pipe->render(target);

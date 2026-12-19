@@ -3,7 +3,6 @@
 #include <SFML/Graphics.hpp>
 #include "GameConfig.h"
 #include "states/StateMachine.h"
-#include <cmath>
 namespace core {
 
 class Game {
@@ -26,7 +25,6 @@ class Game {
 
         sf::RenderWindow m_window;
         sf::Clock m_clock;
-        bool m_isRunning{true};
 
         states::StateMachine m_stateMachine;
 };

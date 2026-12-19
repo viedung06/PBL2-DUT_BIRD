@@ -1,5 +1,4 @@
 #include "core/Game.h"
-#include <iostream>
 #include <string>
 #include "states/MenuState.h"
 #include "core/AssetManager.h"
@@ -29,7 +28,7 @@ namespace core {
 
     // chạy vòng lặp chính của trò chơi cho tới khi đóng cửa sổ
     void Game::run() {
-        while (m_window.isOpen() && m_isRunning) {
+        while (m_window.isOpen()) {
             float dt = m_clock.restart().asSeconds();
             
             // Giới hạn delta time
@@ -40,7 +39,6 @@ namespace core {
 
             if (m_stateMachine.isEmpty()) {
                 m_window.close();
-                m_isRunning = false;
                 break;
             }
 
@@ -53,7 +51,6 @@ namespace core {
         while (const auto event = m_window.pollEvent()) {
             if (event->is<sf::Event::Closed>()) {
                 m_window.close();
-                m_isRunning = false;
                 return;
             }
 

@@ -25,7 +25,6 @@ public:
     ~GameOverState() override = default;
 
     void enter() override;
-    void exit() override;
 
     void handleInput(const sf::Event& event) override;
     void update(float dt) override;

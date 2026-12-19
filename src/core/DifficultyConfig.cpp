@@ -1,8 +1,6 @@
 #include "core/DifficultyConfig.h"
 #include <fstream>
 #include <iostream>
-#include <sstream>
-#include <algorithm>
 
 namespace core {
 

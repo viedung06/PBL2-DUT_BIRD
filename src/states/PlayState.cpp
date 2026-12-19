@@ -68,10 +68,6 @@ void PlayState::enter() {
     resetGame();
 }
 
-// dọn dẹp khi rời màn hình chơi
-void PlayState::exit() {
-}
-
 // đặt lại toàn bộ thực thể, bộ đếm và điểm số để bắt đầu ván mới
 void PlayState::resetGame() {
     m_bird.reset();
