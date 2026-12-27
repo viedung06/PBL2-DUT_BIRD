@@ -10,6 +10,7 @@
 namespace states {
 
 class StateMachine;
+// statechine, con trỏ unique_ptr, hằng con trỏ, con trỏ hằng
 
 enum class MedalType {
     None,
